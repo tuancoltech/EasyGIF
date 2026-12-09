@@ -243,6 +243,8 @@ Opens the Google Play listing for `packageId`.
 2. On any failure: `startActivity(ACTION_VIEW, https://play.google.com/store/apps/details?id=<packageId>)`.
 3. If that also fails: do nothing.
 
+The two addresses come from `internal fun playStoreMarketUrl(packageId)` and `playStoreWebUrl(packageId)`, which URL-encode `packageId` because it comes from a remotely edited list.
+
 Must be called with an Activity context (no `FLAG_ACTIVITY_NEW_TASK` is added). Never throws. Main thread.
 
 ---

@@ -72,7 +72,8 @@ This mirrors StandBy's `Analytics` / `AnalyticsEvent` split, reduced to what Eas
 | Component | Change |
 |-----------|--------|
 | `activity_about.xml` | New row `llcExplore` between `llcDonate` and the legal-links divider, copied from the Donate row structure (min height 64dp, padding 16dp, ripple, TitleMedium + BodyMedium grey), plus one divider. |
-| `AboutActivity` | `binding.llcExplore.onClick { MyApplication.analytics.track(ExploreAppsOpened); ExploreAppsSheet().show(supportFragmentManager, ExploreAppsSheet.TAG) }`. |
+| `AboutActivity` | `binding.llcExplore.onClick { … }`: unless the sheet is already showing, `MyApplication.analytics.track(ExploreAppsOpened)` and `ExploreAppsSheet().show(supportFragmentManager, ExploreAppsSheet.TAG)`. |
+| `values/themes.xml` | New `ThemeOverlay.EasyGif.BottomSheetDialog` and `Widget.EasyGif.BottomSheet`, used only by `ExploreAppsSheet`: they give the sheet container the app's `@color/light` background, which is white under the dialog-themed About screen. |
 | `MyApplication` | Exposes `val analytics: Analytics by lazy { FirebaseAnalyticsTracker(...) }`; calls `FirebaseConsent.apply(this, MySettings.eulaAccepted)` in `onCreate()`. |
 | `EulaActivity` | After `MySettings.eulaAccepted = true`, calls `FirebaseConsent.apply(this, true)` so collection starts in the same session. |
 | `EulaScreen` (`ui/EulaScreen.kt`) | Two new `Text` blocks after `privacy_policy_line_1`, rendering `privacy_policy_line_2` and `privacy_policy_line_3` with the same style and spacing as the existing privacy line. |
@@ -157,6 +158,7 @@ The Play-services `Task` is awaited with the same `suspendCancellableCoroutine` 
 | `FirebaseRemoteConfigGatewayTest` (instrumented, no network) | Reading the XML on Android | `defaultJson()` parses to 7 apps without the host and keeps plain `&` in titles. |
 | `ExploreAppsViewModelTest` (JVM, fake repository) | State | starts `Loading`; non-empty → `Apps`; empty → `Empty`; loads once, not per collector. |
 | `AnalyticsEventTest` (JVM) | Wire names | `ExploreAppsOpened.name == "explore_apps_opened"`, params empty. |
+| `ExploreAppsScreenTest` (instrumented, emulator) | Screen on a device | each state renders; one tap reports one app; merged semantics and click label. |
 | UI (row, sheet, tiles, intents) | Manual on device | Exempt from TDD per AGENTS.md; checked against the approved preview. |
 
 Existing tests must keep passing (AC-F6).
@@ -168,7 +170,7 @@ Existing tests must keep passing (AC-F6).
 | Risk | Mitigation |
 |------|-----------|
 | Existing users were told "no internet, no data collection" and accepted that. | EULA version bump forces re-acceptance; policy text rewritten (AC-P1, AC-P3); collection stays off until accepted (AC-F4). |
-| `BottomSheetDialogFragment` opened from the dialog-themed `AboutActivity` may pick up unexpected styling. | Verify on device in task UI-5; if needed set `bottomSheetDialogTheme` in `Theme.EasyGif.Dialog`. |
+| `BottomSheetDialogFragment` opened from the dialog-themed `AboutActivity` may pick up unexpected styling. | Verified on device in task UI-5: the container was white. `ExploreAppsSheet` sets its own theme overlay (`getTheme()`), so `Theme.EasyGif.Dialog` stays unchanged. |
 | Crashlytics plugin + AGP 9.0.1 + R8 resource shrinking is an untested combination here. | Dedicated build-verification task (FB-5) before any feature code depends on it. |
 | `AndroidView` per tile is heavier than a native Compose image. | Lists are small (single digits); revisit with `glide-compose` if the list grows (Q1). |
 | A bad Remote Config value hides all promotion. | Parser never throws; invalid activated value falls back to the bundled default. |

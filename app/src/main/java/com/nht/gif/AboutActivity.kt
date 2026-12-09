@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.view.View
+import com.nht.gif.analytics.AnalyticsEvent
 import com.nht.gif.databinding.ActivityAboutBinding
+import com.nht.gif.explore.ExploreAppsSheet
 import com.nht.gif.toolbox.Toolbox.onClick
 import com.nht.gif.toolbox.Toolbox.setupTextViewWithClickablePart
 
@@ -20,6 +22,12 @@ class AboutActivity : BaseActivity() {
     }
     binding.llcFollowWechat.onClick {
       DonateCryptoActivity.start(this@AboutActivity)
+    }
+    binding.llcExplore.onClick {
+      if (supportFragmentManager.findFragmentByTag(ExploreAppsSheet.TAG) == null) {
+        MyApplication.analytics.track(AnalyticsEvent.ExploreAppsOpened)
+        ExploreAppsSheet().show(supportFragmentManager, ExploreAppsSheet.TAG)
+      }
     }
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
       binding.mbChooseFileWay13.visibility = View.GONE

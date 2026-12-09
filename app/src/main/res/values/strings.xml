@@ -160,4 +160,9 @@
   <string name="notification_channel_file_saved_name">File saved</string>
   <string name="notification_file_saved_title">%1$s saved</string>
   <string name="notification_file_saved_body">Tap to open or share</string>
+  <string name="explore_more_apps">Explore more apps</string>
+  <string name="explore_more_apps_summary">More apps from us</string>
+  <string name="explore_apps_sheet_title">More apps you might like</string>
+  <string name="explore_apps_empty">No apps to show right now. Check back later!</string>
+  <string name="explore_apps_open_in_play">Open in Google Play</string>
 </resources>
