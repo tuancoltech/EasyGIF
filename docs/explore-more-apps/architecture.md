@@ -157,6 +157,7 @@ The Play-services `Task` is awaited with the same `suspendCancellableCoroutine` 
 | `RemoteConfigDefaultsXmlTest` (JVM) | Bundled default list | The XML in the source tree holds 8 valid entries that the parser keeps; 7 remain once the host is removed; `&amp;` is decoded to `&`; every icon is an `https` address. |
 | `FirebaseRemoteConfigGatewayTest` (instrumented, no network) | Reading the XML on Android | `defaultJson()` parses to 7 apps without the host and keeps plain `&` in titles. |
 | `ExploreAppsViewModelTest` (JVM, fake repository) | State | starts `Loading`; non-empty → `Apps`; empty → `Empty`; loads once, not per collector. |
+| `PlayStoreLinksTest` (JVM) | Play listing addresses | the `market://` address opens the Play Store app; the `https` address opens the Play Store site; characters that could change the address are encoded. |
 | `AnalyticsEventTest` (JVM) | Wire names | `ExploreAppsOpened.name == "explore_apps_opened"`, params empty. |
 | `ExploreAppsScreenTest` (instrumented, emulator) | Screen on a device | each state renders; one tap reports one app; merged semantics and click label. |
 | UI (row, sheet, tiles, intents) | Manual on device | Exempt from TDD per AGENTS.md; checked against the approved preview. |

@@ -4,7 +4,7 @@
 
 Easy GIF is a simple and easy-to-use video to GIF tool for Android.
 
-Latest version: `2026.4.1`
+Latest version: `2026.11.01`
 
 ---
 
@@ -22,6 +22,16 @@ Latest version: `2026.4.1`
 - Motion Photo (`.mvimg`) to GIF conversion
 - Resolution, frame rate, color quality, and clarity controls
 - Preview before export
+- **Explore more apps**: a list of the developer's other apps, opened from About, that links to their Google Play pages
+
+---
+
+## Privacy
+
+- Your videos, GIFs and photos are processed on your device and are never uploaded.
+- The app uses Google's Firebase services (Analytics, Crashlytics and Remote Config) to load the "Explore more apps" list and to send anonymous usage events and crash reports. They collect a random installation identifier, anonymous usage events, and crash reports with basic device and app information. They are not linked to your name or account, and the app does not collect your advertising ID.
+- Analytics and crash reporting start only after you accept the User Agreement. Debug builds never send them.
+- If Remote Config cannot be reached, the app shows the list of apps bundled with it (`app/src/main/res/xml/remote_config_defaults.xml`).
 
 ---
 
@@ -47,7 +57,9 @@ Easy GIF follows the **MVVM** pattern for all new features.
 
 ```
 app/
+├── analytics/          # Analytics interface, AnalyticsEvent, Firebase tracker, FirebaseConsent
 ├── data/               # FileSizeEstimator interface & implementation
+├── explore/            # "Explore more apps": Remote Config repository, ViewModel, Compose sheet
 ├── model/              # OutputFormat, WebpQuality, EstimationState
 ├── toolbox/            # Pure utility helpers: FileTools, MediaTools, Toolbox
 ├── ui/
@@ -73,13 +85,14 @@ app/
 | Material Components | 1.14.0-beta01 | UI components & theming |
 | Android Image Cropper | 4.5.0 | Crop UI |
 | MMKV | 2.4.0 | Key-value preferences |
+| Firebase BoM | 35.2.0 | Analytics, Crashlytics, Remote Config |
 
 ### Requirements
 
 | | |
 |---|---|
 | Min SDK | 29 (Android 10) |
-| Target SDK | 35 (Android 15) |
+| Target SDK | 36 (Android 16) |
 | Compile SDK | 36 |
 | Java | 17 |
 
