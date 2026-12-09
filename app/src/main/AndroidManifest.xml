@@ -16,6 +16,13 @@
     android:theme="@style/Theme.EasyGif"
     android:usesCleartextTraffic="false"
     tools:targetApi="tiramisu">
+    <!-- Collection starts off; the app turns it on only after the user accepts the agreement. -->
+    <meta-data
+      android:name="firebase_analytics_collection_enabled"
+      android:value="false" />
+    <meta-data
+      android:name="firebase_crashlytics_collection_enabled"
+      android:value="false" />
     <activity
       android:name=".ImportMvimgActivity"
       android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|screenLayout|fontScale|uiMode|orientation|density|screenSize|smallestScreenSize"

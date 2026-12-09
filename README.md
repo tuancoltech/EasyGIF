@@ -85,6 +85,16 @@ app/
 
 ### Build
 
+#### Firebase setup
+
+The app uses Firebase (Analytics, Crashlytics and Remote Config), so Gradle needs a `google-services.json` file. It is not committed to this repository, and builds and unit tests fail without it.
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project (or open your own).
+2. Register two Android apps in it: `com.nht.gif` (release) and `com.nht.gif.debug` (debug).
+3. Download `google-services.json` after both are registered and save it as `app/google-services.json`.
+
+Then build:
+
 ```bash
 ./gradlew assembleDebug
 ```

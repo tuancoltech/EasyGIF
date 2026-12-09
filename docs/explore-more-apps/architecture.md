@@ -139,9 +139,9 @@ The Play-services `Task` is awaited with the same `suspendCancellableCoroutine` 
 
 | Area | Design |
 |------|--------|
-| Gradle | `libs.versions.toml` gets: `firebase-bom` (version pinned at implementation time, same family as StandBy: 33.x), `firebase-config`, `firebase-analytics`, `firebase-crashlytics`, plugins `google-services` (4.4.4) and `firebase-crashlytics` (3.0.2). Root `build.gradle` declares both plugins `apply false`; `app/build.gradle` applies them. StandBy already runs this plugin pair on AGP 9.x; Easy GIF is on AGP 9.0.1, so the first build verifies the combination (task FB-5). |
+| Gradle | `libs.versions.toml` gets: `firebase-bom` (35.2.0), `firebase-config`, `firebase-analytics`, `firebase-crashlytics`, plugins `google-services` (4.6.0) and `firebase-crashlytics` (3.0.8). Root `build.gradle` declares both plugins `apply false`; `app/build.gradle` applies them. These are newer than StandBy's versions and Easy GIF is on AGP 9.0.1, so the first build verifies the combination (task FB-5). |
 | Config file | `app/google-services.json` is read from the working tree. Committing it is decided in spec Q5 (default: not committed; `.gitignore` entry and a short "how to get the file" note in `README.md`). |
-| Crashlytics mapping | The Crashlytics plugin uploads the R8 mapping for `release`. Both `minifyEnabled true` and `shrinkResources true` remain. Debug builds disable mapping upload and collection. |
+| Crashlytics mapping | The Crashlytics plugin uploads the R8 mapping for `release`. Both `minifyEnabled true` and `shrinkResources true` remain. Debug builds disable mapping upload and collection. `composeCompiler.includeComposeMappingFile` is `false`: with the Compose group-key block in `mapping.txt`, Crashlytics left every frame obfuscated. |
 | Remote Config settings | Fetch timeout 5 s (matches the repository bound). Minimum fetch interval: SDK default (12 h) in release, 0 in debug so list edits are testable. |
 | Collection gate | Manifest meta-data disables Analytics and Crashlytics at startup; `FirebaseConsent.apply` enables them only when the current EULA is accepted and the build is not debug. Remote Config still creates an installation ID, but it is only touched from About, which requires an accepted EULA. |
 
