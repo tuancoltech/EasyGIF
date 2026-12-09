@@ -47,7 +47,9 @@
   <string name="eula_line_2">小萌GIF是由沈科光开发的一款开源、无广告、免费使用的GIF处理软件。</string>
   <string name="eula_line_3">免责声明：本软件按原样提供，不提供任何形式的担保。作者不对由于软件使用或其他方式产生的任何损害、索赔或其他责任负责。</string>
   <string name="_privacy_policy_">《隐私政策》</string>
-  <string name="privacy_policy_line_1">本软件不连接网络，不需要任何权限，也不收集任何个人信息。</string>
+  <string name="privacy_policy_line_1">您的视频、GIF 和照片均在设备本地处理，不会被上传。</string>
+  <string name="privacy_policy_line_2">为了展示其他应用列表并改进本软件，本软件会连接网络并使用 Google 的 Firebase 服务。这些服务会收集：随机生成的安装标识符、匿名的使用事件（例如打开了“探索更多应用”页面），以及包含基本设备与应用信息（如设备型号、Android 版本、应用版本和大致所在地区）的崩溃报告。这些数据不会与您的姓名或账号关联，本软件也不会收集您的广告标识符。</string>
+  <string name="privacy_policy_line_3">只有在您同意本协议之后才会开始收集数据。有关 Firebase 如何处理这些数据，请参阅 firebase.google.com/support/privacy。</string>
   <string name="accept_license_above_to_use">请您阅读并同意以上条款，即可开始使用。</string>
   <string name="agree">同意</string>
   <string name="gif_saved_to_gallery">GIF 已保存至相册</string>
@@ -139,7 +141,7 @@
   <string name="gif_to_video_conversion_failed">GIF 转视频失败</string>
   <string name="donation_erc20_qrcode_saved_please_scan_first_image">ERC20 赞助二维码已保存，请扫描相册中的第一张图片</string>
   <string name="donate_qrcode_saved_please_scan_first_image">赞助二维码已保存，请扫描相册中的第一张图片</string>
-  <string name="eula_line_addition">本软件供学习交流使用，不接入网络，不提供互联网信息服务。</string>
+  <string name="eula_line_addition">本软件供学习交流使用，不提供互联网信息服务。网络仅用于加载“更多应用”列表以及发送匿名的使用与崩溃诊断数据（详见下方《隐私政策》）。</string>
   <string name="donation_crypto_supported_chain">支持的链：Ethereum / ERC-20 代币</string>
   <string name="buy_me_a_cup_of_coffee">给我买杯奶茶吧</string>
   <string name="import_file_failed_please_try">文件读取失败，请尝试在菜单中切换文件选取器</string>

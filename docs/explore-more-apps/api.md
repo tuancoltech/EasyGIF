@@ -332,6 +332,7 @@ To change the list: edit the `promoted_apps` parameter in the Firebase console a
 
 <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
 <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />
+<meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
 ```
 
 ### `gradle/libs.versions.toml` (names; versions fixed at implementation time)

@@ -5,6 +5,18 @@
   <uses-permission
     android:name="android.permission.POST_NOTIFICATIONS"
     tools:targetApi="33" />
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <!-- Easy GIF is ad-free: drop the advertising permissions that Firebase Analytics merges in. -->
+  <uses-permission
+    android:name="com.google.android.gms.permission.AD_ID"
+    tools:node="remove" />
+  <uses-permission
+    android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+    tools:node="remove" />
+  <uses-permission
+    android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
+    tools:node="remove" />
 
   <application
     android:name=".MyApplication"
@@ -22,6 +34,10 @@
       android:value="false" />
     <meta-data
       android:name="firebase_crashlytics_collection_enabled"
+      android:value="false" />
+    <!-- The privacy policy promises that the advertising ID is never collected. -->
+    <meta-data
+      android:name="google_analytics_adid_collection_enabled"
       android:value="false" />
     <activity
       android:name=".ImportMvimgActivity"

@@ -49,7 +49,9 @@
   <string name="eula_line_2">Easy GIF is an open source, ad-free, free-to-use GIF processing software developed by Tuan Nguyen.</string>
   <string name="eula_line_3">Disclaimer: This software is provided as is without warranty of any kind. The author is not responsible for any damages, claims or other liability arising out of the use or otherwise of the software.</string>
   <string name="_privacy_policy_">"Privacy Policy"</string>
-  <string name="privacy_policy_line_1">This software does not connect to the Internet, does not require any permissions, and does not collect any personal information.</string>
+  <string name="privacy_policy_line_1">Your videos, GIFs and photos are processed on your device and are never uploaded.</string>
+  <string name="privacy_policy_line_2">To show the list of other apps and to improve Easy GIF, the app connects to the Internet and uses Google\'s Firebase services. They collect a random installation identifier, anonymous usage events (for example, that the \"Explore more apps\" screen was opened), and crash reports with basic device and app information such as device model, Android version, app version and approximate region. This data is not linked to your name or account, and the app does not collect your advertising ID.</string>
+  <string name="privacy_policy_line_3">Data collection starts only after you agree to this agreement. For how Firebase handles this data, see firebase.google.com/support/privacy.</string>
   <string name="accept_license_above_to_use">Please read and agree to the above terms to start using it.</string>
   <string name="agree">Agree</string>
   <string name="gif_saved_to_gallery">GIF saved to gallery</string>
@@ -147,7 +149,7 @@
   <string name="_donated_users_list" translatable="false"></string>
   <string name="github_com_tasy5kg_easygif" translatable="false">https://github.com/tuancoltech/EasyGIF</string>
   <string name="_open_source_project_used_links" translatable="false">github.com/androidx/androidx\ngithub.com/material-components/material-components-android\ngithub.com/bumptech/glide\ngithub.com/CanHub/Android-Image-Cropper\ngithub.com/arthenica/ffmpeg-kit\ngithub.com/Tencent/MMKV\ngithub.com/kohler/gifsicle\ngithub.com/santaevpavel/OutlineSpan</string>
-  <string name="eula_line_addition">This software is for learning and communication purposes. It does not access the network and does not provide Internet information services.</string>
+  <string name="eula_line_addition">This software is for learning and communication purposes and does not provide Internet information services. The network is used only to load the list of promoted apps and to send anonymous usage and crash diagnostics (see the Privacy Policy below).</string>
   <string name="donation_crypto_supported_chain">Supported chain: Ethereum / ERC-20 tokens</string>
   <string name="buy_me_a_cup_of_coffee">Buy me a cup of coffee</string>
   <string name="import_file_failed_please_try">File read failed, please try switching the file picker in the menu</string>
