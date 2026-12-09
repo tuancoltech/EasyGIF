@@ -319,9 +319,15 @@ To change the list: edit the `promoted_apps` parameter in the Firebase console a
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
 
-<!-- Easy GIF is ad-free: drop the advertising-ID permission that the Firebase Analytics SDK merges in (spec Q6). -->
+<!-- Easy GIF is ad-free: drop the advertising permissions that the Firebase Analytics SDK merges in (spec Q6). -->
 <uses-permission
     android:name="com.google.android.gms.permission.AD_ID"
+    tools:node="remove" />
+<uses-permission
+    android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION"
+    tools:node="remove" />
+<uses-permission
+    android:name="android.permission.ACCESS_ADSERVICES_AD_ID"
     tools:node="remove" />
 
 <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />

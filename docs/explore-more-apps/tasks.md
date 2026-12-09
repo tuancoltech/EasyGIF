@@ -11,7 +11,7 @@
 
 - [x] **Q1 / Q2 / Q3 / Q5** — Resolved 2026-12-06 (`spec.md` §11): `AndroidView` + Glide; default list in `api.md` §3; no click event; `google-services.json` stays out of git.
 - [ ] **Q4** — Decided 2026-12-06: keep Firebase. Still to do: resolve the license question (legal advice and/or the other contributors' consent to a GPLv3 §7 linking exception) before REL-1. If it cannot be resolved, fall back to dropping Firebase (docs rewrite).
-- [x] **Q6** — Decided 2026-12-06: remove the advertising-ID permission (PRIV-5).
+- [x] **Q6** — Decided 2026-12-06: remove the advertising-ID permission (PRIV-5). Extended 2026-12-09 to the two `ACCESS_ADSERVICES_*` permissions.
 - [x] **PRIV-2 wording** — Approved 2026-12-06 (`spec.md` §8.1).
 - [x] **`google-services.json`** — Supplied 2026-12-07. One file at `app/google-services.json` serves both variants; builds and unit tests fail without it. Files under `app/src/<variant>/` would override it, so keep none there.
 
@@ -50,7 +50,7 @@
 - [ ] **PRIV-2** — Add the approved wording from `spec.md` §8.1 to `values/` and `values-zh/`: rewrite `eula_line_addition` and `privacy_policy_line_1`, add `privacy_policy_line_2` and `privacy_policy_line_3`, and render the two new keys with two new `Text` blocks in `EulaScreen`. Check the screen at 200% font scale in both languages (the text is longer than before).
 - [ ] **PRIV-3** — Bump `MySettings.INT_EULA_VERSION_LATEST`. Verify on a device with the previous build installed: the updated agreement is shown once, "Agree" continues to Main, "Disagree" closes the app.
 - [ ] **PRIV-4** — *(Release checklist, non-code)* Update the Google Play Data safety form: Device or other IDs (Firebase installation ID), App activity, Crash logs / diagnostics. Check the live Firebase "Google Play data disclosure" page and the Play Console questions at filing time. Make sure the privacy policy link and any store-listing text claiming "no internet", "no permissions" or "no data collected" match the new behavior.
-- [ ] **PRIV-5** — *(Q6: decided)* Remove `com.google.android.gms.permission.AD_ID` with `tools:node="remove"` in the manifest, and answer "No" in Play Console's advertising ID declaration. Verify in the merged manifest that the permission is gone, and in Analytics DebugView that events still arrive.
+- [ ] **PRIV-5** — *(Q6: decided)* Remove `com.google.android.gms.permission.AD_ID`, `android.permission.ACCESS_ADSERVICES_ATTRIBUTION` and `android.permission.ACCESS_ADSERVICES_AD_ID` with `tools:node="remove"` in the manifest, and answer "No" in Play Console's advertising ID declaration. Verify in the merged manifest that all three permissions are gone, and in Analytics DebugView that events still arrive.
 
 ---
 

@@ -77,7 +77,7 @@ This mirrors StandBy's `Analytics` / `AnalyticsEvent` split, reduced to what Eas
 | `EulaActivity` | After `MySettings.eulaAccepted = true`, calls `FirebaseConsent.apply(this, true)` so collection starts in the same session. |
 | `EulaScreen` (`ui/EulaScreen.kt`) | Two new `Text` blocks after `privacy_policy_line_1`, rendering `privacy_policy_line_2` and `privacy_policy_line_3` with the same style and spacing as the existing privacy line. |
 | `MySettings` | `INT_EULA_VERSION_LATEST` bumped (forces re-acceptance by every existing user). |
-| `AndroidManifest.xml` | `INTERNET` permission; `com.google.android.gms.permission.AD_ID` removed with `tools:node="remove"` (Q6); `firebase_analytics_collection_enabled=false` and `firebase_crashlytics_collection_enabled=false` meta-data. |
+| `AndroidManifest.xml` | `INTERNET` permission; `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION` and `ACCESS_ADSERVICES_AD_ID` removed with `tools:node="remove"` (Q6); `firebase_analytics_collection_enabled=false` and `firebase_crashlytics_collection_enabled=false` meta-data. |
 | `values/` + `values-zh/strings.xml` | New strings (spec §8); rewritten `privacy_policy_line_1` and `eula_line_addition`; new `privacy_policy_line_2` and `privacy_policy_line_3` (wording in spec §8.1). |
 | `res/xml/remote_config_defaults.xml` | New: bundled default for `promoted_apps`. |
 | `app/build.gradle`, `build.gradle`, `libs.versions.toml` | Google Services + Crashlytics plugins, Firebase BoM, `firebase-config`, `firebase-analytics`, `firebase-crashlytics`; `org.json:json` as `testImplementation`. |
