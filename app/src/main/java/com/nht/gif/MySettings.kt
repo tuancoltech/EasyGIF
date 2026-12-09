@@ -53,7 +53,8 @@ object MySettings {
 
   /** Note: This is accepted EULA license version code, not app version code.*/
   private const val KEY_INT_ACCEPTED_EULA_VERSION = "int_accepted_eula_version"
-  private const val INT_EULA_VERSION_LATEST = 202400000
+  /** Raise this whenever the agreement or privacy policy changes, so users must accept it again. */
+  private const val INT_EULA_VERSION_LATEST = 202612000
   var eulaAccepted
     get() = INT_EULA_VERSION_LATEST == getInt(KEY_INT_ACCEPTED_EULA_VERSION)
     set(value) = setInt(KEY_INT_ACCEPTED_EULA_VERSION, if (value) INT_EULA_VERSION_LATEST else null)

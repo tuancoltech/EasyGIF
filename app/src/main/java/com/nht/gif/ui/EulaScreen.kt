@@ -149,6 +149,16 @@ fun EulaScreen(
                             modifier = Modifier.padding(top = 6.dp),
                         )
                         Text(
+                            text = stringResource(R.string.privacy_policy_line_2),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        Text(
+                            text = stringResource(R.string.privacy_policy_line_3),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        Text(
                             text = stringResource(
                                 if (eulaAlreadyAccepted) R.string.you_have_read_agreed_eula_to_withdraw
                                 else R.string.accept_license_above_to_use,
