@@ -69,12 +69,13 @@
 
 > Covers AC-E1 … AC-E4, AC-S1 … AC-S6, AC-T1 … AC-T2, AC-N1 … AC-N2, AC-X1 … AC-X4, AC-L1.
 
-- [ ] **UI-1** — *(tests first)* `ExploreAppsViewModelTest` with a fake repository (`Loading` → `Apps` / `Empty`, single load); then `ExploreAppsUiState`, `ExploreAppsViewModel` and its `factory(...)`.
-- [ ] **UI-2** — Add `ic_apps_24` and the five new strings in `values/` and `values-zh/` (spec §8).
-- [ ] **UI-3** — `ExploreAppsScreen` and the private tile composable (Glide via `AndroidView`, merged semantics, click label) with a `@Preview` per state.
-- [ ] **UI-4** — `ExploreAppsSheet` (host, styling, `STATE_EXPANDED`) and `Context.openPlayStoreListing(...)`.
-- [ ] **UI-5** — Add `llcExplore` and its divider to `activity_about.xml`; wire `AboutActivity` (analytics event, then show the sheet). Check on device that the sheet is styled correctly when opened from the dialog-themed About screen; if not, set `bottomSheetDialogTheme` in `Theme.EasyGif.Dialog`. Compare against the approved preview.
-- [ ] **UI-6** — Manual QA matrix: first install offline (bundled default shown), cached list then airplane mode (cached list shown), slow network (spinner ≤ 5 s), icon load failure, rotation, 200% font scale, TalkBack, predictive back, device without Play Store (https fallback).
+- [x] **UI-1** — *(tests first)* `ExploreAppsViewModelTest` with a fake repository (`Loading` → `Apps` / `Empty`, single load); then `ExploreAppsUiState`, `ExploreAppsViewModel` and its `factory(...)`.
+- [x] **UI-2** — Add `ic_apps_24` and the five new strings in `values/` and `values-zh/` (spec §8).
+- [x] **UI-3** — `ExploreAppsScreen` and the private tile composable (Glide via `AndroidView`, merged semantics, click label) with a `@Preview` per state.
+- [x] **UI-3b** — *(Device check, emulator)* Add `ExploreAppsScreenTest`, a Compose UI test that runs on a device: each state renders (spinner, message, one tile per app); a tap on a tile reports that app exactly once; the tile's merged semantics and click label are what TalkBack reads. Needs `ui-test-junit4` and `ui-test-manifest` (see `libs.versions.toml` and `app/build.gradle`). (2026-12-09, Pixel 7 API 34 emulator: 6 tests pass.)
+- [x] **UI-4** — `ExploreAppsSheet` (host, styling, `STATE_EXPANDED`) and `Context.openPlayStoreListing(...)`.
+- [x] **UI-5** — Add `llcExplore` and its divider to `activity_about.xml`; wire `AboutActivity` (analytics event, then show the sheet). Check on device that the sheet is styled correctly when opened from the dialog-themed About screen; if not, set `bottomSheetDialogTheme` in `Theme.EasyGif.Dialog`. Compare against the approved preview. Then do a first pass of the whole flow on the emulator: About → row → sheet shows the list; a tap hands off to the Play listing (https fallback if the emulator has no Play Store); back and a scrim tap return to About. (2026-12-09, Pixel 7 API 34 emulator: row, sheet with 7 apps and icons, back and scrim dismissal, Play Store hand-off and browser fallback work. The sheet container was white under the dialog theme; fixed with a sheet-local `ThemeOverlay.EasyGif.BottomSheetDialog`, so `Theme.EasyGif.Dialog` is unchanged.)
+- [ ] **UI-6** — *(Device check, Pixel 3a; after DATA-4)* Manual QA matrix, including the live list from the Firebase console (a change published there appears after the next fetch; debug builds fetch every time): first install offline (bundled default shown), cached list then airplane mode (cached list shown), slow network (spinner ≤ 5 s), icon load failure, rotation, 200% font scale, TalkBack, predictive back, device without Play Store (https fallback).
 
 ---
 
@@ -83,6 +84,7 @@
 > **Release gate:** do not publish until every item in `data-safety.md` is ticked.
 
 - [ ] **REL-1** — Run the full unit-test suite, lint and the release build; all existing tests pass (AC-F6). Q4 must be resolved first.
+- [ ] **REL-1b** — *(Device check)* Install a release-style build on the Pixel 3a, with a `.debug` application ID suffix so that nothing is uploaded to the release Firebase app, as in Epic B. Open About → Explore more apps and check that the list, icons and Play hand-off work after R8 shrinking.
 - [ ] **REL-2** — Retrospectively update `README.md` (privacy statement, Firebase note) and any doc whose content drifted during implementation.
 - [ ] **REL-3** — Draft the Play "What's new" text (`create-release-notes`), mentioning the new row and the updated privacy policy.
 - [ ] **REL-4** — After release: re-check the Play Console "bitmap image optimization" insight, since its earlier "no network code" rationale no longer applies, and update the project memory note accordingly.

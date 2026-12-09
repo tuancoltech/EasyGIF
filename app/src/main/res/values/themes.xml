@@ -112,4 +112,12 @@
     <item name="android:layout_height">wrap_content</item>
   </style>
 
+  <!-- Bottom sheet container for sheets opened over the dialog-themed About screen: its default is white. -->
+  <style name="ThemeOverlay.EasyGif.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+    <item name="bottomSheetStyle">@style/Widget.EasyGif.BottomSheet</item>
+  </style>
+
+  <style name="Widget.EasyGif.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+    <item name="backgroundTint">@color/light</item>
+  </style>
 </resources>

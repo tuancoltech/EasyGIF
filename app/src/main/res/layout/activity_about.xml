@@ -170,6 +170,34 @@
 
     <include layout="@layout/view_divider_horizontal" />
 
+    <androidx.appcompat.widget.LinearLayoutCompat
+      android:id="@+id/llcExplore"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="?android:attr/selectableItemBackground"
+      android:clickable="true"
+      android:focusable="true"
+      android:gravity="center_vertical"
+      android:minHeight="64dp"
+      android:orientation="vertical"
+      android:paddingHorizontal="16dp">
+
+      <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/explore_more_apps"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
+
+      <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/explore_more_apps_summary"
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+        android:textColor="@color/grey" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <include layout="@layout/view_divider_horizontal" />
+
     <com.google.android.material.textview.MaterialTextView
       android:id="@+id/mtvLegalInfo"
       android:layout_width="match_parent"

@@ -152,4 +152,9 @@
   <string name="notification_channel_file_saved_name">文件已保存</string>
   <string name="notification_file_saved_title">%1$s 已保存</string>
   <string name="notification_file_saved_body">点击打开或分享</string>
+  <string name="explore_more_apps">探索更多应用</string>
+  <string name="explore_more_apps_summary">我们的更多应用</string>
+  <string name="explore_apps_sheet_title">你可能喜欢的更多应用</string>
+  <string name="explore_apps_empty">暂时没有可显示的应用，请稍后再来看看！</string>
+  <string name="explore_apps_open_in_play">在 Google Play 中打开</string>
 </resources>
