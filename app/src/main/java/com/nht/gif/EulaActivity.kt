@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import com.nht.gif.analytics.FirebaseConsent
 import com.nht.gif.ui.EulaScreen
 import com.nht.gif.ui.theme.EasyGifTheme
 
@@ -21,6 +22,7 @@ class EulaActivity : AppCompatActivity() {
           onAgree = {
             if (!eulaAlreadyAccepted) {
               MySettings.eulaAccepted = true
+              FirebaseConsent.apply(this@EulaActivity, eulaAccepted = true)
               MainActivity.start(this@EulaActivity)
             }
             finish()

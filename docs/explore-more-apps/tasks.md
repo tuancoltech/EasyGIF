@@ -13,7 +13,7 @@
 - [ ] **Q4** — Decided 2026-12-06: keep Firebase. Still to do: resolve the license question (legal advice and/or the other contributors' consent to a GPLv3 §7 linking exception) before REL-1. If it cannot be resolved, fall back to dropping Firebase (docs rewrite).
 - [x] **Q6** — Decided 2026-12-06: remove the advertising-ID permission (PRIV-5).
 - [x] **PRIV-2 wording** — Approved 2026-12-06 (`spec.md` §8.1).
-- [ ] **`google-services.json`** — The developer supplies the file when asked. It is needed at FB-4, because applying the Google Services plugin makes every Gradle build (including unit tests) fail without it.
+- [x] **`google-services.json`** — Supplied 2026-12-07. One file at `app/google-services.json` serves both variants; builds and unit tests fail without it. Files under `app/src/<variant>/` would override it, so keep none there.
 
 ---
 
@@ -31,14 +31,14 @@
 
 > Goal: Analytics, Crashlytics and Remote Config are wired up, disabled by default, and the release build is proven healthy before any feature code depends on them. Covers AC-F1 … AC-F6.
 
-- [ ] **FB-1** — Create the Firebase project/apps for `com.nht.gif` and `com.nht.gif.debug`; place `google-services.json` at `app/google-services.json`. *(Manual, developer, console access needed; I will ask for the file before FB-4.)*
-- [ ] **FB-2** — Add `app/google-services.json` to `.gitignore` (Q5: kept out of git) and add a short "Firebase setup" note to `README.md` explaining how contributors obtain the file.
-- [ ] **FB-3** — Add to `gradle/libs.versions.toml`: `firebase-bom`, `firebase-config`, `firebase-analytics`, `firebase-crashlytics`, plugins `google-services` and `firebase-crashlytics`, and the `org-json` test library.
-- [ ] **FB-4** — Apply the plugins in root `build.gradle` (`apply false`) and `app/build.gradle`; add the dependencies; add the two manifest meta-data entries that disable Analytics and Crashlytics collection at startup.
-- [ ] **FB-5** — Build verification on AGP 9.0.1 / Gradle 9.1.0: `assembleDebug`, `assembleRelease` (R8 + resource shrinking), existing unit tests. Confirm the Crashlytics mapping upload runs for release only. Record release APK size before vs. after Firebase.
-- [ ] **FB-6** — *(tests first)* `AnalyticsEventTest`; then `Analytics`, `AnalyticsEvent` (`ExploreAppsOpened`), `FirebaseAnalyticsTracker`; add `MyApplication.analytics`.
-- [ ] **FB-7** — `FirebaseConsent.apply(...)`; call it from `MyApplication.onCreate()` and from `EulaActivity` after `MySettings.eulaAccepted = true`. Collection stays off in debug builds.
-- [ ] **FB-8** — Verify on a release-like build with the EULA accepted: a deliberate test crash appears in Crashlytics with a deobfuscated stack trace, and `explore_apps_opened` is visible (Analytics DebugView). Remove the test crash afterwards. Verify nothing is sent before the EULA is accepted.
+- [x] **FB-1** — Create the Firebase project/apps for `com.nht.gif` and `com.nht.gif.debug`; place `google-services.json` at `app/google-services.json`. *(Manual, developer, console access needed; I will ask for the file before FB-4.)*
+- [x] **FB-2** — Add `app/google-services.json` to `.gitignore` (Q5: kept out of git) and add a short "Firebase setup" note to `README.md` explaining how contributors obtain the file.
+- [x] **FB-3** — Add to `gradle/libs.versions.toml`: `firebase-bom`, `firebase-config`, `firebase-analytics`, `firebase-crashlytics`, plugins `google-services` and `firebase-crashlytics`, and the `org-json` test library.
+- [x] **FB-4** — Apply the plugins in root `build.gradle` (`apply false`) and `app/build.gradle`; add the dependencies; add the two manifest meta-data entries that disable Analytics and Crashlytics collection at startup.
+- [x] **FB-5** — Build verification on AGP 9.0.1 / Gradle 9.1.0: `assembleDebug`, `assembleRelease` (R8 + resource shrinking), existing unit tests. Confirm the Crashlytics mapping upload runs for release only. Record release APK size before vs. after Firebase. (2026-12-07: 25,044,620 → 26,804,064 bytes with FB-6/FB-7 code, +1.76 MB.)
+- [x] **FB-6** — *(tests first)* `AnalyticsEventTest`; then `Analytics`, `AnalyticsEvent` (`ExploreAppsOpened`), `FirebaseAnalyticsTracker`; add `MyApplication.analytics`.
+- [x] **FB-7** — `FirebaseConsent.apply(...)`; call it from `MyApplication.onCreate()` and from `EulaActivity` after `MySettings.eulaAccepted = true`. Collection stays off in debug builds.
+- [x] **FB-8** — Verify on a release-like build with the EULA accepted: a deliberate test crash appears in Crashlytics with a deobfuscated stack trace, and `explore_apps_opened` is visible (Analytics DebugView). Remove the test crash afterwards. Verify nothing is sent before the EULA is accepted. The Explore row does not exist until UI-5, so log the event and throw the crash from a temporary trigger that is never committed. (2026-12-09, Pixel 3a, minified test build under `com.nht.gif.debug`. Crashes stayed obfuscated until the Compose block was removed from `mapping.txt` with `includeComposeMappingFile = false`.)
 
 ---
 

@@ -51,7 +51,7 @@ Event names must be ≤ 40 characters and use `snake_case` (GA4 limit).
 
 ### `class FirebaseAnalyticsTracker(context: Context) : Analytics`
 
-Implements [Analytics] with `FirebaseAnalytics.logEvent(name, bundleOf(params))`. The only class outside `FirebaseConsent` that references `FirebaseAnalytics`.
+Implements [Analytics] with `FirebaseAnalytics.logEvent(name, bundle)`, where the `Bundle` holds `params` as string extras. The only class outside `FirebaseConsent` that references `FirebaseAnalytics`.
 
 ---
 
@@ -334,7 +334,7 @@ To change the list: edit the `promoted_apps` parameter in the Firebase console a
 |-------|------|
 | `firebase-bom` | platform BoM |
 | `firebase-config`, `firebase-analytics`, `firebase-crashlytics` | libraries |
-| `google-services` (4.4.4), `firebase-crashlytics` (3.0.2) | plugins |
+| `google-services` (4.6.0), `firebase-crashlytics` (3.0.8) | plugins |
 | `org-json` | `testImplementation` library (`org.json:json`) |
 
 ---
