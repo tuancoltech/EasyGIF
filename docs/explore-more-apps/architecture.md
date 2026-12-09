@@ -44,7 +44,7 @@ All feature code lives in two new packages: `com.nht.gif.explore` and `com.nht.g
 | `PromotedApp` | data class | `packageId`, `title`, `iconUrl` (empty when absent). |
 | `PromotedAppsParser` | `object` (pure) | `parse(json, hostPackageId): List<PromotedApp>`. Skips invalid entries, removes the host app (with or without `.debug`), de-duplicates by `packageId`, never throws. |
 | `RemoteConfigGateway` | interface | The only seam to Firebase Remote Config: `suspend fun fetchAndActivate(): Boolean`, `fun activatedJson(): String`, `fun defaultJson(): String`. Exists so repository logic is JVM-testable with a fake. |
-| `FirebaseRemoteConfigGateway` | class | Implements the gateway over `FirebaseRemoteConfig`. Registers `R.xml.remote_config_defaults`; `defaultJson()` reads the same XML resource. Not unit-tested (thin adapter). |
+| `FirebaseRemoteConfigGateway` | class | Implements the gateway over `FirebaseRemoteConfig`. Registers `R.xml.remote_config_defaults`; `defaultJson()` reads the same XML resource. A thin adapter: `fetchAndActivate()` is not unit-tested; `defaultJson()` is checked on a device by `FirebaseRemoteConfigGatewayTest`. |
 | `PromotedAppsRepository` | interface | `suspend fun getPromotedApps(): List<PromotedApp>`. |
 | `RemoteConfigPromotedAppsRepository` | class | Implements the fallback chain (§4). Takes the gateway, host package id, timeout (default 5 s) and an `IO` dispatcher. |
 | `ExploreAppsUiState` | sealed interface | `Loading`, `Empty`, `Apps(list)`. |
@@ -153,6 +153,8 @@ The Play-services `Task` is awaited with the same `suspendCancellableCoroutine` 
 |------------|-------|-----------|
 | `PromotedAppsParserTest` (JVM) | Pure parsing | blank / `null`-ish input; malformed JSON; entry missing id or title; missing `iconUrl`; host package and `.debug` host removed; duplicates keep first; order preserved. Needs `org.json:json` on the unit-test classpath because the Android stubs return defaults. |
 | `RemoteConfigPromotedAppsRepositoryTest` (JVM, fake gateway, `runTest`) | Fallback chain | fetch succeeds → fresh list; fetch throws → activated list still returned; fetch exceeds 5 s (virtual time) → activated list returned; activated invalid → default list; both invalid → empty; exceptions never escape. |
+| `RemoteConfigDefaultsXmlTest` (JVM) | Bundled default list | The XML in the source tree holds 8 valid entries that the parser keeps; 7 remain once the host is removed; `&amp;` is decoded to `&`; every icon is an `https` address. |
+| `FirebaseRemoteConfigGatewayTest` (instrumented, no network) | Reading the XML on Android | `defaultJson()` parses to 7 apps without the host and keeps plain `&` in titles. |
 | `ExploreAppsViewModelTest` (JVM, fake repository) | State | starts `Loading`; non-empty → `Apps`; empty → `Empty`; loads once, not per collector. |
 | `AnalyticsEventTest` (JVM) | Wire names | `ExploreAppsOpened.name == "explore_apps_opened"`, params empty. |
 | UI (row, sheet, tiles, intents) | Manual on device | Exempt from TDD per AGENTS.md; checked against the approved preview. |

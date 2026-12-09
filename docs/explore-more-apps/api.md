@@ -105,6 +105,7 @@ Pure function; no Android framework state beyond `org.json`.
 | Not valid JSON, or root is not an array | `emptyList()` (never throws) |
 | Element is not an object | skipped |
 | `packageId` or `title` missing/blank | element skipped |
+| A field that is not a JSON string (including `null`) | counts as missing |
 | `iconUrl` missing | kept, `iconUrl = ""` |
 | Host app | `hostPackageId` with any `.debug` suffix removed is the base id; an element equal to the base id or to `<base>.debug` is dropped |
 | Duplicate `packageId` | first occurrence kept |
@@ -121,6 +122,10 @@ interface RemoteConfigGateway {
     suspend fun fetchAndActivate(): Boolean
     fun activatedJson(): String
     fun defaultJson(): String
+
+    companion object {
+        const val KEY_PROMOTED_APPS = "promoted_apps"
+    }
 }
 ```
 
@@ -157,14 +162,12 @@ class RemoteConfigPromotedAppsRepository(
 
 Algorithm (spec AC-D3, AC-T4):
 
-1. `withTimeoutOrNull(fetchTimeoutMs) { runCatching { gateway.fetchAndActivate() } }` — failure and timeout are ignored.
+1. `withTimeoutOrNull(fetchTimeoutMs) { gateway.fetchAndActivate() }`, with every exception except `CancellationException` caught — failure and timeout are ignored. Cancellation is rethrown, so a cancelled caller is not mistaken for a failed fetch.
 2. `apps = parse(gateway.activatedJson(), hostPackageId)`.
 3. If `apps` is empty: `apps = parse(gateway.defaultJson(), hostPackageId)`.
 4. Return `apps`.
 
-| Constant | Value |
-|----------|-------|
-| `KEY_PROMOTED_APPS` (companion) | `"promoted_apps"` |
+The Remote Config key is `RemoteConfigGateway.KEY_PROMOTED_APPS` (`"promoted_apps"`); only gateway implementations use it.
 
 ---
 

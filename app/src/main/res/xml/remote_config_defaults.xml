@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+  <entry>
+    <key>promoted_apps</key>
+    <value>[
+      {
+        "packageId": "com.easysoft.standby",
+        "title": "StandBy: Clock &amp; Screen Saver",
+        "iconUrl": "https://play-lh.googleusercontent.com/Cxjb9imozz57t426WqmnaQuRgU8BzFHFKips839iODJzUHSSPMyoQGtcwWYQpkkqImFeT-OJ5GR8lE_aSnVdaw=w480-h960-rw"
+      },
+      {
+        "packageId": "com.nht.gif",
+        "title": "Easy GIF",
+        "iconUrl": "https://play-lh.googleusercontent.com/lctevOSOsjqEsDNLw8v97LL4Dho_RlR7IdE8FQTse3of169xOrDvcwh1hrsxi9fEaXd65pOZgmPRE5htF8uWAyM=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.tracklog.photo",
+        "title": "TrackPix: Running Photo Editor",
+        "iconUrl": "https://play-lh.googleusercontent.com/B6RcIyCZUUGprR1tkK-za85g7beByDo67mD7N5IrceE4gczZnDIgBpsL5rrpADQB5JChx6dFf9zAoPPDZWZQ43o=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.bookvoice",
+        "title": "Ru — Voice Book",
+        "iconUrl": "https://play-lh.googleusercontent.com/c2C5qj1GFV0c3CUeu5WM_37LE_Rho47b_MzGOSQdjPFos1q7OTTuM9NpUkxwwv3NW2I-cXgkzFCw8UuWd9JOFA=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.lunar.almanac",
+        "title": "Lunar Almanac: Lịch Vạn Niên",
+        "iconUrl": "https://play-lh.googleusercontent.com/xyv68zjFVBTDPlY5jgVlq-cRjPwRo1u0kKP5-cY51A4E0K-sZnxz35RWDd9sH4GgafI-DamTBSgYfds6qiywPA=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.sudoku",
+        "title": "Sudoku: Brain Training Puzzle",
+        "iconUrl": "https://play-lh.googleusercontent.com/cY4BUlODLgUJ9dNYX04dSGCHBch-NOpcHIrn_2VIx9KD1BjoeTdghocL687_F9wgC9ukPqXVKSS1NfSVN4uSNA=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.gomo.tungkinh",
+        "title": "Gõ Mõ Tụng Kinh",
+        "iconUrl": "https://play-lh.googleusercontent.com/U2jrp8MQa4zMmVKST02ec__tUudLMDGDKyw_ULj-wY6xuFOUjp_xY4DWuDPIqKC1uJZ1NOvqMeSuXN6f4WqWJA=w480-h960-rw"
+      },
+      {
+        "packageId": "com.easysoft.tinh",
+        "title": "Tinh: Meditation &amp; Mindfulness",
+        "iconUrl": "https://play-lh.googleusercontent.com/KxMERKCDcQ2KGUkJ_nSw8UhqzPpqVOx-bxa30xY5m8zv-ndMWrd4u4bW0zE2iPAUpZ-POhSYC8vErcDpCi2QZg=w480-h960-rw"
+      }
+    ]</value>
+  </entry>
+</defaultsMap>

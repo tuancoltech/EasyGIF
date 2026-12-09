@@ -125,7 +125,7 @@ The promoted list is controlled remotely, so it can change without an app releas
 | AC-P1 | The in-app Privacy Policy (en + zh) and the EULA addition text no longer claim that the app does not connect to the Internet or collect information. They state what is collected: Firebase installation ID, anonymous usage events, and crash reports; and that promoted apps are fetched from the network. |
 | AC-P2 | The app declares one new permission, `INTERNET`. The only other new permissions are the ones Firebase Analytics merges in: `ACCESS_NETWORK_STATE`, `WAKE_LOCK` and `BIND_GET_INSTALL_REFERRER_SERVICE`, none of which prompts the user. `usesCleartextTraffic` stays `false`. |
 | AC-P3 | `INT_EULA_VERSION_LATEST` is bumped so every existing user sees the updated agreement once and must accept it. Declining keeps the current behavior (the app closes). |
-| AC-P4 | The Google Play **Data safety** form is updated before release (Device or other IDs; App activity; Crash logs). This is a release checklist item, not code. |
+| AC-P4 | The Google Play **Data safety** form is updated before release (Device or other IDs; App activity; Crash logs; Diagnostics; Approximate location). This is a release gate, not code: see `data-safety.md`. |
 
 ### 4.9 Localization and accessibility
 

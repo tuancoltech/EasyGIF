@@ -49,7 +49,7 @@
 - [x] **PRIV-1** — Add `<uses-permission android:name="android.permission.INTERNET" />`. Confirm `usesCleartextTraffic` is still `false`. (2026-12-09: confirmed in the merged release manifest.)
 - [x] **PRIV-2** — Add the approved wording from `spec.md` §8.1 to `values/` and `values-zh/`: rewrite `eula_line_addition` and `privacy_policy_line_1`, add `privacy_policy_line_2` and `privacy_policy_line_3`, and render the two new keys with two new `Text` blocks in `EulaScreen`. Check the screen at 200% font scale in both languages (the text is longer than before). (2026-12-09: 200% font scale checked in en and zh on an API 34 emulator.)
 - [x] **PRIV-3** — Bump `MySettings.INT_EULA_VERSION_LATEST`. Verify on a device with the previous build installed: the updated agreement is shown once, "Agree" continues to Main, "Disagree" closes the app. (2026-12-09, Pixel 3a, updating from 2026.5.2: the new agreement appeared, Exit closed the app, and after Agree it did not return.)
-- [ ] **PRIV-4** — *(Release checklist, non-code)* Update the Google Play Data safety form: Device or other IDs (Firebase installation ID), App activity, Crash logs / diagnostics. Check the live Firebase "Google Play data disclosure" page and the Play Console questions at filing time. Make sure the privacy policy link and any store-listing text claiming "no internet", "no permissions" or "no data collected" match the new behavior.
+- [ ] **PRIV-4** — *(Release gate, non-code)* Complete every item in `data-safety.md`: the Data safety form, the advertising ID and ads declarations, and the store listing and privacy policy check.
 - [ ] **PRIV-5** — *(Q6: decided)* Remove `com.google.android.gms.permission.AD_ID`, `android.permission.ACCESS_ADSERVICES_ATTRIBUTION` and `android.permission.ACCESS_ADSERVICES_AD_ID` with `tools:node="remove"` in the manifest, and answer "No" in Play Console's advertising ID declaration. Verify in the merged manifest that all three permissions are gone, and in Analytics DebugView that events still arrive. (Code verified 2026-12-09, Pixel 3a, release-style test build: no ad permissions in the APK, and `explore_apps_opened` uploaded (HTTP 204) with an empty advertising ID. Still open: the Play Console declaration.)
 
 ---
@@ -58,9 +58,9 @@
 
 > Covers AC-D1 … AC-D6, AC-T3, AC-T4.
 
-- [ ] **DATA-1** — *(tests first)* `PromotedAppsParserTest` (blank, malformed, non-array, missing id/title, missing icon, host and `.debug` host removed, duplicates, order, trimming); then `PromotedApp` and `PromotedAppsParser`.
-- [ ] **DATA-2** — *(tests first)* `RemoteConfigPromotedAppsRepositoryTest` with a fake `RemoteConfigGateway` and virtual time: fetch ok; fetch throws; fetch exceeds 5 s; activated invalid → default; both invalid → empty; `CancellationException` is not swallowed. Then `RemoteConfigGateway` and `RemoteConfigPromotedAppsRepository`.
-- [ ] **DATA-3** — `FirebaseRemoteConfigGateway` (settings, defaults registration, `defaultJson()` XML read) and `res/xml/remote_config_defaults.xml` containing the 8-entry list from `api.md` §3 (remember `&` is written `&amp;` in the XML). Verify on a debug build that `defaultJson()` returns the plain `&` and parses to 7 apps after host filtering.
+- [x] **DATA-1** — *(tests first)* `PromotedAppsParserTest` (blank, malformed, non-array, missing id/title, missing icon, host and `.debug` host removed, duplicates, order, trimming); then `PromotedApp` and `PromotedAppsParser`.
+- [x] **DATA-2** — *(tests first)* `RemoteConfigPromotedAppsRepositoryTest` with a fake `RemoteConfigGateway` and virtual time: fetch ok; fetch throws; fetch exceeds 5 s; activated invalid → default; both invalid → empty; `CancellationException` is not swallowed. Then `RemoteConfigGateway` and `RemoteConfigPromotedAppsRepository`.
+- [x] **DATA-3** — `FirebaseRemoteConfigGateway` (settings, defaults registration, `defaultJson()` XML read) and `res/xml/remote_config_defaults.xml` containing the 8-entry list from `api.md` §3 (remember `&` is written `&amp;` in the XML). Verified (2026-12-09): `RemoteConfigDefaultsXmlTest` on the JVM, and `FirebaseRemoteConfigGatewayTest` on a Pixel 7 API 34 emulator, show that `defaultJson()` returns the plain `&` and parses to 7 apps after host filtering.
 - [ ] **DATA-4** — *(Manual)* Create the `promoted_apps` parameter in the Firebase console with the real list and publish it.
 
 ---
@@ -80,6 +80,8 @@
 
 ## Epic E — Release readiness
 
+> **Release gate:** do not publish until every item in `data-safety.md` is ticked.
+
 - [ ] **REL-1** — Run the full unit-test suite, lint and the release build; all existing tests pass (AC-F6). Q4 must be resolved first.
 - [ ] **REL-2** — Retrospectively update `README.md` (privacy statement, Firebase note) and any doc whose content drifted during implementation.
 - [ ] **REL-3** — Draft the Play "What's new" text (`create-release-notes`), mentioning the new row and the updated privacy policy.
@@ -89,4 +91,4 @@
 
 ## Done Criteria
 
-All checkboxes above are ticked, all new unit tests pass, no existing tests are broken, the release build is verified on a device, and the Play Data safety form is updated.
+All checkboxes above are ticked, all new unit tests pass, no existing tests are broken, the release build is verified on a device, and every item in `data-safety.md` is ticked.
