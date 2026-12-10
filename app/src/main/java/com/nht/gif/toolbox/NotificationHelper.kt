@@ -1,6 +1,7 @@
 package com.nht.gif.toolbox
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -72,6 +73,8 @@ object NotificationHelper {
    *
    * [permissionGranted] bypasses the runtime check; use for retry-after-grant and in tests.
    */
+  // postNotification runs only when permissionGranted is true; lint cannot follow a Boolean guard.
+  @SuppressLint("MissingPermission")
   fun showShareNotification(
     context: Context,
     uri: Uri,
