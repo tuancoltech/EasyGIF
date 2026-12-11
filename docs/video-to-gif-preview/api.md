@@ -25,3 +25,9 @@ Throws `CancellationException` if the calling coroutine is canceled (e.g., super
 Re-maps a crop expressed in a `srcW`x`srcH` space onto a `frameW`x`frameH` frame by per-axis scaling,
 then clamps so `x >= 0`, `y >= 0`, `w >= 1`, `h >= 1`, `x + w <= frameW`, `y + h <= frameH`.
 Returns `this` unchanged when the sizes are equal.
+
+## `parseCustomShortLength(text: String): Int`
+
+Converts the custom resolution field's text into a short-side pixel count. Returns 240 if `text` is
+not a positive whole number; otherwise returns that number, rounded up to the next even number if
+it is odd. Never throws. The caller clamps the result to the crop size.

@@ -36,6 +36,7 @@ import com.nht.gif.ui.videotogif.ColorFilterAdapter
 import com.nht.gif.ui.videotogif.LoopModeAdapter
 import com.nht.gif.ui.videotogif.PreviewController
 import com.nht.gif.ui.videotogif.VideoToGifExportOptionsViewModel
+import com.nht.gif.ui.videotogif.parseCustomShortLength
 import com.nht.gif.databinding.DialogFragmentVideoToGifExportOptionsBinding
 import com.nht.gif.toolbox.MediaTools.getVideoSingleFrame
 import com.nht.gif.toolbox.Toolbox.backgroundColor
@@ -457,10 +458,8 @@ class VideoToGifExportOptionsDialogFragment : DialogFragment() {
       binding.mbResolution144p.id -> 144
       binding.mbResolution240p.id -> 240
       binding.mbResolution320p.id -> 320
-      binding.mbResolutionCustom.id -> {
-        val inputValue = ("0" + binding.tietResolutionInputValue.text.toString()).toInt()
-        if (inputValue == 0) 240 else if (inputValue % 2 == 0) inputValue else inputValue + 1
-      }
+      binding.mbResolutionCustom.id ->
+        parseCustomShortLength(binding.tietResolutionInputValue.text.toString())
 
       else -> throw IllegalArgumentException()
     }.constraintBy(2..min(vtgActivity.cropParams.outW, vtgActivity.cropParams.outH))

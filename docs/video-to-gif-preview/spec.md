@@ -17,6 +17,7 @@ would produce. `PreviewController` renders that preview off the main thread.
 | F5 | After a failure, the next render re-runs every stage rather than trusting cached stage outputs. |
 | F6 | The preview cache directory is wiped on construction and on `clear()`. |
 | F7 | The crop rect (in `MediaPlayer` video coordinates) is remapped onto the preview frame before cropping, so a frame whose size differs from the reported video size never makes cropping throw. Identity when the sizes match. |
+| F8 | The custom resolution field takes digits only (numeric keyboard) and sets the short side in pixels. Text that is not a positive whole number (empty, zero, negative, symbols) falls back to 240 and never throws. Odd values round up to even, and the result is clamped to `[2, min(outW, outH)]`. |
 
 ## Non-Functional Requirements
 
