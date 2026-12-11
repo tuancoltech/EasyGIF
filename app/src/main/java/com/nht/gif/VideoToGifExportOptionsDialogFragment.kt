@@ -323,12 +323,11 @@ class VideoToGifExportOptionsDialogFragment : DialogFragment() {
       }
     }
     binding.tietResolutionInputValue.doAfterTextChanged {
-      updatePreviewImage()
       viewModel.setShortLength(getSelectedShortLength())
+      updatePreviewImage()
     }
     binding.mbtgColorQuality.addOnButtonCheckedListener { group, checkedId, isChecked ->
       if (isChecked) {
-        updatePreviewImage()
         group.performHapticFeedback(HapticFeedbackType.SWITCH_TOGGLING)
         val colorQuality = when (checkedId) {
           binding.mbColorQualityLow.id -> 32
@@ -338,6 +337,7 @@ class VideoToGifExportOptionsDialogFragment : DialogFragment() {
           else -> return@addOnButtonCheckedListener
         }
         viewModel.setColorQuality(colorQuality)
+        updatePreviewImage()
       }
     }
 
@@ -346,13 +346,12 @@ class VideoToGifExportOptionsDialogFragment : DialogFragment() {
         group.performHapticFeedback(HapticFeedbackType.SWITCH_TOGGLING)
         binding.llcGroupResolutionInput.visibleIf { checkedId == binding.mbResolutionCustom.id }
         if (checkedId == binding.mbResolutionCustom.id) binding.tietResolutionInputValue.requestFocus()
-        updatePreviewImage()
         viewModel.setShortLength(getSelectedShortLength())
+        updatePreviewImage()
       }
     }
     binding.mbtgImageQuality.addOnButtonCheckedListener { group, checkedId, isChecked ->
       if (isChecked) {
-        updatePreviewImage()
         group.performHapticFeedback(HapticFeedbackType.SWITCH_TOGGLING)
         val lossy = when (checkedId) {
           binding.mbImageQualityLow.id -> 200
@@ -362,6 +361,7 @@ class VideoToGifExportOptionsDialogFragment : DialogFragment() {
           else -> return@addOnButtonCheckedListener
         }
         viewModel.setLossy(lossy)
+        updatePreviewImage()
       }
     }
     binding.mbtgFramerate.addOnButtonCheckedListener { group, checkedId, isChecked ->
