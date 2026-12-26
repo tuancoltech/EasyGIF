@@ -1,0 +1,1 @@
+Video to GIF maker & GIF editor: trim, crop, add text. No watermark.

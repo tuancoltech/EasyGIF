@@ -1,0 +1,33 @@
+Easy GIF is a video to GIF maker and GIF editor. Turn videos and Motion Photos into animated GIF or animated WebP files, with no watermark and no sign-up. Your videos and photos are processed on your device and are never uploaded.
+
+😄 Use it to make a reaction GIF for a chat, loop a favorite moment, or save one frame from an animation.
+
+🎬 VIDEO TO GIF
+• Trim to the exact moment you want
+• Choose resolution (144p to Max), frame rate (5, 10, 16, 25 or 50 FPS), image clarity and color quality
+• See the estimated file size of both GIF and WebP before you export
+
+✂️ GIF EDITOR TOOLS
+• Crop freely, or to square, 4:3 or 16:9
+• Change playback speed from 0.5× to 4×
+• Add text, and set its font style, color, size and rotation
+• Remove a background color with color key and a similarity control
+• Color filters with live previews: Vintage, Neon and Noir
+• Add a final pause between loops
+
+🔁 LOOP MODES
+• Forward
+• Reverse
+• Boomerang GIF: forward, then backward
+• Smart trim: suggests a smoother loop point
+
+🧰 MORE GIF TOOLS
+• Motion Photo to GIF, with optional stabilization to reduce camera shake
+• GIF to video: convert a GIF to an MP4 video
+• GIF split: split a GIF into frames and save any frame as a PNG image
+
+📤 IMPORT AND SHARE
+• Pick a file, drag and drop it, or share it to Easy GIF from another app
+• After saving, share your GIF or copy it to the clipboard
+
+💚 Easy GIF is open-source software under the GPL-3.0 license.

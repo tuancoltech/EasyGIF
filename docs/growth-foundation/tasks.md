@@ -28,8 +28,8 @@ Each story ends with passing unit tests and one commit.
 - [ ] Native-speaker review, if available
 
 ## S5 Store listing (GF-5)
-- [ ] English title, short and full description
-- [ ] Translated listings
+- [x] English title, short and full description
+- [x] Translated listings
 - [ ] Publish in Play Console (by you)
 
 ## Release

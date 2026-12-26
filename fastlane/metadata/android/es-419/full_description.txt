@@ -1,0 +1,33 @@
+Easy GIF es una app para crear GIF a partir de videos y editarlos. Convierte videos y fotos en movimiento en GIF animados o archivos WebP animados, sin marca de agua y sin registro. Tus videos y fotos se procesan en tu dispositivo y nunca se suben.
+
+😄 Úsala para hacer un GIF de reacción para un chat, repetir en bucle un momento favorito o guardar un fotograma de una animación.
+
+🎬 VIDEO A GIF
+• Recorta el video hasta el momento exacto que quieras
+• Elige la resolución (desde 144p hasta la máxima), los fotogramas por segundo (5, 10, 16, 25 o 50 FPS), la nitidez y la calidad de color
+• Consulta el tamaño estimado del GIF y del WebP antes de exportar
+
+✂️ HERRAMIENTAS DEL EDITOR DE GIF
+• Recorta el encuadre: libre, cuadrado, 4:3 o 16:9
+• Cambia la velocidad de reproducción de 0,5× a 4×
+• Agrega texto y ajusta el estilo de fuente, el color, el tamaño y la rotación
+• Quita un color de fondo con la función de croma y ajusta la similitud
+• Filtros de color con vista previa en vivo: Vintage, Neón y Noir
+• Agrega una pausa final entre repeticiones
+
+🔁 MODOS DE REPETICIÓN
+• Normal
+• Inverso
+• GIF bumerán: hacia adelante y luego hacia atrás
+• Recorte inteligente: sugiere un punto de repetición más fluido
+
+🧰 MÁS HERRAMIENTAS DE GIF
+• Foto en movimiento a GIF, con estabilización opcional para reducir las sacudidas de la cámara
+• GIF a video: convierte un GIF en un video MP4
+• Dividir GIF: separa un GIF en fotogramas y guarda cualquiera como imagen PNG
+
+📤 IMPORTAR Y COMPARTIR
+• Elige un archivo, arrástralo y suéltalo, o compártelo con Easy GIF desde otra app
+• Después de guardar, comparte tu GIF o cópialo al portapapeles
+
+💚 Easy GIF es un software de código abierto con licencia GPL-3.0.
