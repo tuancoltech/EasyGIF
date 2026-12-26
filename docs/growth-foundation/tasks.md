@@ -6,7 +6,7 @@ Each story ends with passing unit tests and one commit.
 - [x] Failing tests for the new events
 - [x] `AnalyticsEvent` and its enums
 - [x] Calls from import, export and share
-- [ ] Check events in Firebase DebugView on a device
+- [x] Check on a device that events are logged and uploaded
 
 ## S2 Share into the app (GF-3)
 - [ ] Failing tests for `ShareRouter`
