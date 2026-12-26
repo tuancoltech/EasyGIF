@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 
 /**
  * Handles all file I/O and FFmpeg operations for the GIF Split screen.
@@ -32,7 +33,7 @@ class GifSplitRepository(private val ioDispatcher: CoroutineDispatcher = Dispatc
     FFmpegKit.execute("${MyConstants.FFMPEG_COMMAND_PREFIX_FOR_ALL_AN} -i \"$gifPath\" \"$OUTPUT_SPLIT_DIR%06d.png\"")
     val frameCount = File(OUTPUT_SPLIT_DIR).listFiles()?.size ?: return@withContext null
     (1..frameCount).mapNotNull {
-      BitmapFactory.decodeFile(OUTPUT_SPLIT_DIR + String.format("%06d", it) + ".png")
+      BitmapFactory.decodeFile(OUTPUT_SPLIT_DIR + frameFileName(it))
     }.takeIf { it.isNotEmpty() }
   }
 
@@ -43,7 +44,7 @@ class GifSplitRepository(private val ioDispatcher: CoroutineDispatcher = Dispatc
    */
   suspend fun saveFrame(gifPath: String, frameIndex: Int): Uri = withContext(ioDispatcher) {
     val outputUri = createNewFile(gifPath, "png")
-    copyFile("$OUTPUT_SPLIT_DIR${String.format("%06d", frameIndex)}.png", outputUri)
+    copyFile(OUTPUT_SPLIT_DIR + frameFileName(frameIndex), outputUri)
     outputUri
   }
 
@@ -54,5 +55,14 @@ class GifSplitRepository(private val ioDispatcher: CoroutineDispatcher = Dispatc
    */
   fun cleanup() {
     CoroutineScope(ioDispatcher).launch { resetDirectory(OUTPUT_SPLIT_DIR) }
+  }
+
+  internal companion object {
+    /**
+     * The name FFmpeg gives the frame at the 1-based [index].
+     *
+     * Always uses ASCII digits: the device language must not change them, or the frame is not found.
+     */
+    fun frameFileName(index: Int): String = String.format(Locale.ROOT, "%06d.png", index)
   }
 }

@@ -9,6 +9,7 @@ import android.provider.MediaStore
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.StringRes
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_13
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_DOCUMENT
@@ -28,13 +29,16 @@ import com.nht.gif.toolbox.Toolbox.toast
 class MainActivity : BaseActivity() {
   private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
 
-  private fun importFileTryCatch(function: () -> Unit) {
+  private fun importFileTryCatch(
+    @StringRes failureMessage: Int = R.string.import_file_failed_please_try,
+    function: () -> Unit,
+  ) {
     try {
       function.invoke()
     } catch (e: Exception) {
       logRed("importFileFailed", e)
       e.printStackTrace()
-      runOnUiThread { toast(R.string.import_file_failed_please_try) }
+      runOnUiThread { toast(failureMessage) }
     }
   }
 
@@ -131,7 +135,7 @@ class MainActivity : BaseActivity() {
   private fun handleIncomingFile(intent: Intent) {
     @Suppress("DEPRECATION")
     val uri: Uri = intent.extras?.getParcelable(Intent.EXTRA_STREAM) ?: intent.data ?: return
-    importFileTryCatch {
+    importFileTryCatch(R.string.shared_file_read_failed) {
       // The provider's type is exact, while the sender may declare only a wildcard.
       when (ShareRouter.route(contentResolver.getType(uri) ?: intent.type)) {
         SharedDestination.VIDEO ->
@@ -139,7 +143,7 @@ class MainActivity : BaseActivity() {
         SharedDestination.GIF -> chooseGifDestination(uri)
         SharedDestination.MOTION_PHOTO ->
           ImportMvimgActivity.start(this, uri.importFile(ImportSource.SHARE, MediaType.PHOTO))
-        SharedDestination.UNSUPPORTED -> toast(R.string.import_file_failed_please_try)
+        SharedDestination.UNSUPPORTED -> toast(R.string.shared_file_read_failed)
       }
     }
   }
@@ -149,7 +153,7 @@ class MainActivity : BaseActivity() {
     val choices = arrayOf(getString(R.string.gif_split), getString(R.string.gif_to_video))
     MaterialAlertDialogBuilder(this)
       .setItems(choices) { _, index ->
-        importFileTryCatch {
+        importFileTryCatch(R.string.shared_file_read_failed) {
           val path = uri.importFile(ImportSource.SHARE, MediaType.GIF)
           if (index == 0) GifSplitActivity.start(this, path) else GifToVideoActivity.start(this, path)
         }
