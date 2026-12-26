@@ -23,8 +23,8 @@ Each story ends with passing unit tests and one commit.
 - [ ] Check through a Play internal testing track
 
 ## S4 Localization (GF-4)
-- [ ] `pt-rBR`, `ja`, `fa`, `es` strings
-- [ ] Right-to-left layout check in Persian
+- [x] `pt-rBR`, `ja`, `fa`, `es` strings
+- [x] Right-to-left layout check in Persian
 - [ ] Native-speaker review, if available
 
 ## S5 Store listing (GF-5)

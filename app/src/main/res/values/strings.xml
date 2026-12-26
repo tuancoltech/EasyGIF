@@ -153,6 +153,7 @@
   <string name="donation_crypto_supported_chain">Supported chain: Ethereum / ERC-20 tokens</string>
   <string name="buy_me_a_cup_of_coffee">Buy me a cup of coffee</string>
   <string name="import_file_failed_please_try">File read failed, please try switching the file picker in the menu</string>
+  <string name="shared_file_read_failed">Couldn\'t open the shared file</string>
   <string name="save_as_video">Save as video</string>
   <string name="speed_warning_slower">ℹ️ For performance reasons, the current preview plays slower than the speed you selected. When exported later, the GIF will be generated at the speed you selected.</string>
   <string name="settings">Settings</string>
