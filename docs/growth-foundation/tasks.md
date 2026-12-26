@@ -9,11 +9,11 @@ Each story ends with passing unit tests and one commit.
 - [x] Check on a device that events are logged and uploaded
 
 ## S2 Share into the app (GF-3)
-- [ ] Failing tests for `ShareRouter`
-- [ ] `ShareRouter`
-- [ ] `MainActivity`: `onNewIntent` and the GIF choice
-- [ ] Manifest filters
-- [ ] Device check: app closed and app already open
+- [x] Failing tests for `ShareRouter`
+- [x] `ShareRouter`
+- [x] `MainActivity`: `onNewIntent` and the GIF choice
+- [x] Manifest filters
+- [x] Device check: app closed and app already open
 
 ## S3 Rating prompt (GF-2)
 - [ ] Failing tests for `ReviewPolicy`

@@ -9,6 +9,7 @@ import android.provider.MediaStore
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.result.contract.ActivityResultContracts
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_13
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_DOCUMENT
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_GALLERY
@@ -16,6 +17,8 @@ import com.nht.gif.analytics.AnalyticsEvent
 import com.nht.gif.analytics.ImportSource
 import com.nht.gif.analytics.MediaType
 import com.nht.gif.databinding.ActivityMainBinding
+import com.nht.gif.share.ShareRouter
+import com.nht.gif.share.SharedDestination
 import com.nht.gif.toolbox.FileTools.copyToInputFileDir
 import com.nht.gif.toolbox.Toolbox.enableDropFile
 import com.nht.gif.toolbox.Toolbox.logRed
@@ -109,11 +112,49 @@ class MainActivity : BaseActivity() {
       }
     }
 
+    // A recreated screen still carries the original intent, which has already been imported.
+    if (savedInstanceState == null) handleIncomingFile(intent)
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    handleIncomingFile(intent)
+  }
+
+  /**
+   * Imports the file that [intent] shares or asks to open, and shows the screen that handles it.
+   *
+   * Does nothing for an intent without a file, such as a launch from the home screen. A file that
+   * cannot be read, or has an unsupported type, shows the import failure message.
+   */
+  private fun handleIncomingFile(intent: Intent) {
     @Suppress("DEPRECATION")
-    val uriFromActionViewOrSend = intent?.extras?.getParcelable(Intent.EXTRA_STREAM) ?: intent.data
-    if (uriFromActionViewOrSend != null) {
-      VideoToGifActivity.start(this, uriFromActionViewOrSend.importFile(ImportSource.SHARE, MediaType.VIDEO))
+    val uri: Uri = intent.extras?.getParcelable(Intent.EXTRA_STREAM) ?: intent.data ?: return
+    importFileTryCatch {
+      // The provider's type is exact, while the sender may declare only a wildcard.
+      when (ShareRouter.route(contentResolver.getType(uri) ?: intent.type)) {
+        SharedDestination.VIDEO ->
+          VideoToGifActivity.start(this, uri.importFile(ImportSource.SHARE, MediaType.VIDEO))
+        SharedDestination.GIF -> chooseGifDestination(uri)
+        SharedDestination.MOTION_PHOTO ->
+          ImportMvimgActivity.start(this, uri.importFile(ImportSource.SHARE, MediaType.PHOTO))
+        SharedDestination.UNSUPPORTED -> toast(R.string.import_file_failed_please_try)
+      }
     }
+  }
+
+  /** Asks what to do with the shared GIF at [uri], then imports it for the chosen screen. */
+  private fun chooseGifDestination(uri: Uri) {
+    val choices = arrayOf(getString(R.string.gif_split), getString(R.string.gif_to_video))
+    MaterialAlertDialogBuilder(this)
+      .setItems(choices) { _, index ->
+        importFileTryCatch {
+          val path = uri.importFile(ImportSource.SHARE, MediaType.GIF)
+          if (index == 0) GifSplitActivity.start(this, path) else GifToVideoActivity.start(this, path)
+        }
+      }
+      .show()
   }
 
   private fun importVideoToGif() {

@@ -46,7 +46,8 @@ In `onCreate` it does so only when there is no saved state, so a recreated scree
 | `MotionPhoto` | Open `ImportMvimgActivity` |
 | `Unsupported` | Show the existing import failure message |
 
-The manifest adds `image/gif` and `image/jpeg` to the `SEND` and `VIEW` filters.
+The manifest adds `image/gif` to the `SEND` and `VIEW` filters, and `image/jpeg` to `SEND` only, so
+the app is not offered for opening every photo.
 
 ## Localization
 
