@@ -11,6 +11,8 @@ import com.arthenica.ffmpegkit.FFmpegKitConfig
 import com.nht.gif.MyApplication.Companion.appContext
 import com.nht.gif.MyConstants.EXTRA_GIF_PATH
 import com.nht.gif.MyConstants.FFMPEG_COMMAND_PREFIX_FOR_ALL_AN
+import com.nht.gif.analytics.AnalyticsEvent
+import com.nht.gif.analytics.ExportFormat
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.createNewFile
 import com.nht.gif.toolbox.MediaTools.getVideoDurationMsByFFmpeg
@@ -47,6 +49,7 @@ class GifToVideoActivity : BaseActivity() {
         )
       }
     }
+    MyApplication.analytics.track(AnalyticsEvent.ExportStarted(ExportFormat.MP4))
     taskThread = thread { performTranscode() }
   }
 
@@ -54,6 +57,7 @@ class GifToVideoActivity : BaseActivity() {
     keepScreenOn(true)
     val duration = getVideoDurationMsByFFmpeg(inputGifPath)
     if (duration == null) {
+      MyApplication.analytics.track(AnalyticsEvent.ExportFailed(ExportFormat.MP4))
       quitOrFailed(getString(R.string.unable_to_load_gif))
       return
     }
@@ -66,11 +70,13 @@ class GifToVideoActivity : BaseActivity() {
     FFmpegKit.executeAsync(command, {
       when {
         it.returnCode.isValueSuccess && !taskQuitOrFailed -> {
+          MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(ExportFormat.MP4))
           FileSavedActivity.start(this, videoUri)
           finish()
         }
 
         it.returnCode.isValueError -> {
+          MyApplication.analytics.track(AnalyticsEvent.ExportFailed(ExportFormat.MP4))
           runOnUiThread { toast(R.string.gif_to_video_conversion_failed) }
           finish()
         }

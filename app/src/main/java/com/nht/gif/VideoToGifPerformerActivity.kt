@@ -12,6 +12,8 @@ import com.nht.gif.MyConstants.EXTRA_TASK_BUILDER_VIDEO_TO_GIF
 import com.nht.gif.MyConstants.OUTPUT_GIF_TEMP_PATH
 import com.nht.gif.MyConstants.OUTPUT_WEBP_TEMP_PATH
 import com.nht.gif.MyConstants.VIDEO_TO_GIF_EXTRACTED_FRAMES_PATH
+import com.nht.gif.analytics.AnalyticsEvent
+import com.nht.gif.analytics.ExportFormat
 import com.nht.gif.model.OutputFormat
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.copyFile
@@ -35,6 +37,8 @@ class VideoToGifPerformerActivity : BaseActivity() {
   private var previousUpdatedFileSize = 0L
   private val exportTitle by lazy { mutableStateOf("") }
   private val exportProgress by lazy { mutableStateOf<Int?>(null) }
+  private val exportFormat
+    get() = if (taskBuilder.config.outputFormat == OutputFormat.ANIMATED_WEBP) ExportFormat.WEBP else ExportFormat.GIF
 
   override fun onCreateIfEulaAccepted(savedInstanceState: Bundle?) {
     setFinishOnTouchOutside(false)
@@ -52,6 +56,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
         )
       }
     }
+    MyApplication.analytics.track(AnalyticsEvent.ExportStarted(exportFormat))
     taskThread = thread { performPart1() }
   }
 
@@ -67,7 +72,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
         completeCallback.returnCode.isValueSuccess ->
           if (taskBuilder.config.outputFormat == OutputFormat.ANIMATED_WEBP) performWebpEncoding()
           else performPart2()
-        completeCallback.returnCode.isValueError -> quitOrFailed(getString(R.string.an_error_occurred))
+        completeCallback.returnCode.isValueError -> failExport()
       }
     }, { logCallback ->
       logRed("logcallback", logCallback.message.toString())
@@ -85,7 +90,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
     FFmpegKit.executeAsync(command, { completeCallback ->
       when {
         completeCallback.returnCode.isValueSuccess -> performWebpSave()
-        completeCallback.returnCode.isValueError -> quitOrFailed(getString(R.string.an_error_occurred))
+        completeCallback.returnCode.isValueError -> failExport()
       }
     }, { log -> logRed("logcallback", log.message.toString()) }, {})
   }
@@ -94,6 +99,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
     if (!taskQuitOrFailed) {
       val outputUri = createNewFile(FileTools.FileName(taskBuilder.input.path).nameWithoutExtension, "webp")
       copyFile(OUTPUT_WEBP_TEMP_PATH, outputUri, true)
+      MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(exportFormat))
       finish()
       FileSavedActivity.start(this@VideoToGifPerformerActivity, outputUri)
     }
@@ -105,7 +111,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
     FFmpegKit.executeAsync(command, { completeCallback ->
       when {
         completeCallback.returnCode.isValueSuccess -> performPart3()
-        completeCallback.returnCode.isValueError -> quitOrFailed(getString(R.string.an_error_occurred))
+        completeCallback.returnCode.isValueError -> failExport()
       }
     }, { log -> logRed("logcallback", log.message.toString()) }, {})
   }
@@ -117,7 +123,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
     FFmpegKit.executeAsync(command, { completeCallback ->
       when {
         completeCallback.returnCode.isValueSuccess -> performPart4()
-        completeCallback.returnCode.isValueError -> quitOrFailed(getString(R.string.an_error_occurred))
+        completeCallback.returnCode.isValueError -> failExport()
       }
     }, { log -> logRed("logcallback", log.message.toString()) }, { statistics ->
       previousUpdatedFileSize = max(previousUpdatedFileSize, statistics.size)
@@ -138,6 +144,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
     if (!taskQuitOrFailed) {
       val outputUri = createNewFile(FileTools.FileName(taskBuilder.input.path).nameWithoutExtension, "gif")
       copyFile(OUTPUT_GIF_TEMP_PATH, outputUri, true)
+      MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(exportFormat))
       finish()
       FileSavedActivity.start(this@VideoToGifPerformerActivity, outputUri)
     }
@@ -148,6 +155,12 @@ class VideoToGifPerformerActivity : BaseActivity() {
       exportTitle.value = text
       exportProgress.value = progress?.constraintBy(0..100)
     }
+  }
+
+  /** Records the failure, then ends the export with the generic error message. */
+  private fun failExport() {
+    MyApplication.analytics.track(AnalyticsEvent.ExportFailed(exportFormat))
+    quitOrFailed(getString(R.string.an_error_occurred))
   }
 
   private fun quitOrFailed(toastText: String?) {
