@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# review-ktx refers to a compile-only annotation that is not shipped.
+-dontwarn com.google.android.gms.common.annotation.NoNullnessRewrite

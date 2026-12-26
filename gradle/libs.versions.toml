@@ -21,6 +21,7 @@ firebase-bom         = "35.2.0"
 google-services      = "4.6.0"
 firebase-crashlytics-plugin = "3.0.8"
 org-json             = "20260814"
+play-review          = "2.0.2"
 
 [libraries]
 androidx-core-ktx     = { group = "androidx.core",              name = "core-ktx",              version.ref = "core-ktx" }
@@ -54,6 +55,7 @@ firebase-config            = { group = "com.google.firebase",        name = "fir
 firebase-analytics         = { group = "com.google.firebase",        name = "firebase-analytics" }
 firebase-crashlytics       = { group = "com.google.firebase",        name = "firebase-crashlytics" }
 org-json                   = { group = "org.json",                   name = "json",                   version.ref = "org-json" }
+play-review-ktx       = { group = "com.google.android.play",    name = "review-ktx",            version.ref = "play-review" }
 
 [plugins]
 android-application = { id = "com.android.application",               version.ref = "agp" }

@@ -13,6 +13,7 @@ import com.nht.gif.MyConstants.EXTRA_GIF_PATH
 import com.nht.gif.MyConstants.FFMPEG_COMMAND_PREFIX_FOR_ALL_AN
 import com.nht.gif.analytics.AnalyticsEvent
 import com.nht.gif.analytics.ExportFormat
+import com.nht.gif.review.MmkvReviewStore
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.createNewFile
 import com.nht.gif.toolbox.MediaTools.getVideoDurationMsByFFmpeg
@@ -71,6 +72,7 @@ class GifToVideoActivity : BaseActivity() {
       when {
         it.returnCode.isValueSuccess && !taskQuitOrFailed -> {
           MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(ExportFormat.MP4))
+          MmkvReviewStore.successCount++
           FileSavedActivity.start(this, videoUri)
           finish()
         }

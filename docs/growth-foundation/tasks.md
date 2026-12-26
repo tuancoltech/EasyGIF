@@ -16,10 +16,10 @@ Each story ends with passing unit tests and one commit.
 - [x] Device check: app closed and app already open
 
 ## S3 Rating prompt (GF-2)
-- [ ] Failing tests for `ReviewPolicy`
-- [ ] `ReviewPolicy`, `ReviewStore`, `ReviewRequester`
-- [ ] `review-ktx` dependency
-- [ ] Calls from export and the saved screen
+- [x] Failing tests for `ReviewPolicy`
+- [x] `ReviewPolicy`, `ReviewStore`, `ReviewRequester`
+- [x] `review-ktx` dependency
+- [x] Calls from export and the saved screen
 - [ ] Check through a Play internal testing track
 
 ## S4 Localization (GF-4)
