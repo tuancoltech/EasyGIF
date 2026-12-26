@@ -15,6 +15,7 @@ import com.nht.gif.MyConstants.VIDEO_TO_GIF_EXTRACTED_FRAMES_PATH
 import com.nht.gif.analytics.AnalyticsEvent
 import com.nht.gif.analytics.ExportFormat
 import com.nht.gif.model.OutputFormat
+import com.nht.gif.review.MmkvReviewStore
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.copyFile
 import com.nht.gif.toolbox.FileTools.createNewFile
@@ -100,6 +101,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
       val outputUri = createNewFile(FileTools.FileName(taskBuilder.input.path).nameWithoutExtension, "webp")
       copyFile(OUTPUT_WEBP_TEMP_PATH, outputUri, true)
       MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(exportFormat))
+      MmkvReviewStore.successCount++
       finish()
       FileSavedActivity.start(this@VideoToGifPerformerActivity, outputUri)
     }
@@ -145,6 +147,7 @@ class VideoToGifPerformerActivity : BaseActivity() {
       val outputUri = createNewFile(FileTools.FileName(taskBuilder.input.path).nameWithoutExtension, "gif")
       copyFile(OUTPUT_GIF_TEMP_PATH, outputUri, true)
       MyApplication.analytics.track(AnalyticsEvent.ExportSucceeded(exportFormat))
+      MmkvReviewStore.successCount++
       finish()
       FileSavedActivity.start(this@VideoToGifPerformerActivity, outputUri)
     }

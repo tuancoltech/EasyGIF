@@ -80,4 +80,18 @@ object MySettings {
   var notificationPermissionRequested: Boolean
     get() = getBoolean(KEY_BOOL_NOTIFICATION_PERMISSION_REQUESTED) ?: false
     set(value) = setBoolean(KEY_BOOL_NOTIFICATION_PERMISSION_REQUESTED, value)
+
+  private const val KEY_INT_REVIEW_SUCCESS_COUNT = "int_review_success_count"
+  /** Exports that have finished successfully, used to time the rating prompt. */
+  var reviewSuccessCount: Int
+    get() = getInt(KEY_INT_REVIEW_SUCCESS_COUNT) ?: 0
+    set(value) = setInt(KEY_INT_REVIEW_SUCCESS_COUNT, value)
+
+  private const val KEY_LONG_REVIEW_LAST_REQUESTED_AT = "long_review_last_requested_at"
+  /** When the rating prompt was last requested, in milliseconds since the Unix epoch, or `null` if never. */
+  var reviewLastRequestedAtMillis: Long?
+    get() = defaultMMKV.decodeLong(KEY_LONG_REVIEW_LAST_REQUESTED_AT, 0L).takeIf { it != 0L }
+    set(value) {
+      defaultMMKV.encode(KEY_LONG_REVIEW_LAST_REQUESTED_AT, value ?: 0L)
+    }
 }

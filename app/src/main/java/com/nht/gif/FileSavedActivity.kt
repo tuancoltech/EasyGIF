@@ -10,12 +10,16 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.lifecycleScope
 import com.nht.gif.MyConstants.EXTRA_SAVED_FILE_URI
 import com.nht.gif.MyConstants.MIME_TYPE_IMAGE_GIF
 import com.nht.gif.MyConstants.MIME_TYPE_IMAGE_WEBP
 import com.nht.gif.MyConstants.MIME_TYPE_VIDEO_MP4
 import com.nht.gif.analytics.AnalyticsEvent
 import com.nht.gif.analytics.ExportFormat
+import com.nht.gif.review.MmkvReviewStore
+import com.nht.gif.review.PlayReviewRequester
+import com.nht.gif.review.ReviewPolicy
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.deleteFile
 import com.nht.gif.toolbox.FileTools.fileSize
@@ -27,6 +31,7 @@ import com.nht.gif.toolbox.Toolbox.toast
 import com.nht.gif.ui.FileSavedScreen
 import com.nht.gif.ui.theme.EasyGifTheme
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 class FileSavedActivity : BaseActivity() {
   private val fileUri by lazy { intent.getExtra<Uri>(EXTRA_SAVED_FILE_URI) }
@@ -80,10 +85,21 @@ class FileSavedActivity : BaseActivity() {
       }
     }
     if (!intent.getBooleanExtra(EXTRA_FROM_NOTIFICATION, false)) {
+      if (savedInstanceState == null) requestReviewIfDue()
       NotificationHelper.showShareNotification(
         this, fileUri, mimeType, FileTools.FileName(fileUri).name,
         onPermissionRequired = { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
       )
+    }
+  }
+
+  /** Asks for a rating if [ReviewPolicy] allows it, and remembers when it did. */
+  private fun requestReviewIfDue() {
+    val now = System.currentTimeMillis()
+    val store = MmkvReviewStore
+    if (!ReviewPolicy().isDue(store.successCount, store.lastRequestedAtMillis, now)) return
+    lifecycleScope.launch {
+      if (PlayReviewRequester().request(this@FileSavedActivity)) store.lastRequestedAtMillis = now
     }
   }
 
