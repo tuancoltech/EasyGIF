@@ -2,6 +2,7 @@ package com.nht.gif
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
@@ -11,6 +12,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_13
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_DOCUMENT
 import com.nht.gif.MySettings.INT_FILE_OPEN_WAY_GALLERY
+import com.nht.gif.analytics.AnalyticsEvent
+import com.nht.gif.analytics.ImportSource
+import com.nht.gif.analytics.MediaType
 import com.nht.gif.databinding.ActivityMainBinding
 import com.nht.gif.toolbox.FileTools.copyToInputFileDir
 import com.nht.gif.toolbox.Toolbox.enableDropFile
@@ -31,31 +35,41 @@ class MainActivity : BaseActivity() {
     }
   }
 
+  /**
+   * Copies the file at this URI into the app's input folder and records the import.
+   *
+   * @return the path of the copy. Nothing is recorded if the copy throws.
+   */
+  private fun Uri.importFile(source: ImportSource, type: MediaType): String =
+    copyToInputFileDir().also {
+      MyApplication.analytics.track(AnalyticsEvent.ImportCompleted(source, type))
+    }
+
   private val arlImportVideoToGifDocument = registerForActivityResult(ActivityResultContracts.GetContent()) {
-    it?.let { _ -> importFileTryCatch { VideoToGifActivity.start(this, it.copyToInputFileDir()) } }
+    it?.let { _ -> importFileTryCatch { VideoToGifActivity.start(this, it.importFile(ImportSource.PICKER, MediaType.VIDEO)) } }
   }
   private val arlImportVideoToGifElse = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-    it?.data?.data?.let { uri -> importFileTryCatch { VideoToGifActivity.start(this, uri.copyToInputFileDir()) } }
+    it?.data?.data?.let { uri -> importFileTryCatch { VideoToGifActivity.start(this, uri.importFile(ImportSource.PICKER, MediaType.VIDEO)) } }
   }
 
 
   private val arlImportGifSplitDocument = registerForActivityResult(ActivityResultContracts.GetContent()) {
-    it?.let { _ -> importFileTryCatch { GifSplitActivity.start(this, it.copyToInputFileDir()) } }
+    it?.let { _ -> importFileTryCatch { GifSplitActivity.start(this, it.importFile(ImportSource.PICKER, MediaType.GIF)) } }
   }
   private val arlImportGifSplit13 = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-    it?.data?.data?.let { uri -> importFileTryCatch { GifSplitActivity.start(this, uri.copyToInputFileDir()) } }
+    it?.data?.data?.let { uri -> importFileTryCatch { GifSplitActivity.start(this, uri.importFile(ImportSource.PICKER, MediaType.GIF)) } }
   }
   private val arlImportGifToVideoDocument = registerForActivityResult(ActivityResultContracts.GetContent()) {
-    it?.let { _ -> importFileTryCatch { GifToVideoActivity.start(this, it.copyToInputFileDir()) } }
+    it?.let { _ -> importFileTryCatch { GifToVideoActivity.start(this, it.importFile(ImportSource.PICKER, MediaType.GIF)) } }
   }
   private val arlImportGifToVideo13 = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-    it?.data?.data?.let { uri -> importFileTryCatch { GifToVideoActivity.start(this, uri.copyToInputFileDir()) } }
+    it?.data?.data?.let { uri -> importFileTryCatch { GifToVideoActivity.start(this, uri.importFile(ImportSource.PICKER, MediaType.GIF)) } }
   }
   private val arlImportMvimgToGifDocument = registerForActivityResult(ActivityResultContracts.GetContent()) {
-    it?.let { _ -> importFileTryCatch { ImportMvimgActivity.start(this, it.copyToInputFileDir()) } }
+    it?.let { _ -> importFileTryCatch { ImportMvimgActivity.start(this, it.importFile(ImportSource.PICKER, MediaType.PHOTO)) } }
   }
   private val arlImportMvimgToGif13 = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-    it?.data?.data?.let { uri -> importFileTryCatch { ImportMvimgActivity.start(this, uri.copyToInputFileDir()) } }
+    it?.data?.data?.let { uri -> importFileTryCatch { ImportMvimgActivity.start(this, uri.importFile(ImportSource.PICKER, MediaType.PHOTO)) } }
   }
 
   override fun onCreateIfEulaAccepted(savedInstanceState: Bundle?) {
@@ -66,7 +80,7 @@ class MainActivity : BaseActivity() {
       onClick { importVideoToGif() }
       enableDropFile(this@MainActivity, "video/*") {
         VideoToGifActivity.start(
-          this@MainActivity, it.copyToInputFileDir()
+          this@MainActivity, it.importFile(ImportSource.DROP, MediaType.VIDEO)
         )
       }
     }
@@ -74,7 +88,7 @@ class MainActivity : BaseActivity() {
       onClick { importForGifSplit() }
       enableDropFile(this@MainActivity, "image/gif") {
         GifSplitActivity.start(
-          this@MainActivity, it.copyToInputFileDir()
+          this@MainActivity, it.importFile(ImportSource.DROP, MediaType.GIF)
         )
       }
     }
@@ -82,7 +96,7 @@ class MainActivity : BaseActivity() {
       onClick { importForGifToVideo() }
       enableDropFile(this@MainActivity, "image/gif") {
         GifToVideoActivity.start(
-          this@MainActivity, it.copyToInputFileDir()
+          this@MainActivity, it.importFile(ImportSource.DROP, MediaType.GIF)
         )
       }
     }
@@ -90,7 +104,7 @@ class MainActivity : BaseActivity() {
       onClick { importForMvimgToGif() }
       enableDropFile(this@MainActivity, "image/jpeg") {
         ImportMvimgActivity.start(
-          this@MainActivity, it.copyToInputFileDir()
+          this@MainActivity, it.importFile(ImportSource.DROP, MediaType.PHOTO)
         )
       }
     }
@@ -98,7 +112,7 @@ class MainActivity : BaseActivity() {
     @Suppress("DEPRECATION")
     val uriFromActionViewOrSend = intent?.extras?.getParcelable(Intent.EXTRA_STREAM) ?: intent.data
     if (uriFromActionViewOrSend != null) {
-      VideoToGifActivity.start(this, uriFromActionViewOrSend.copyToInputFileDir())
+      VideoToGifActivity.start(this, uriFromActionViewOrSend.importFile(ImportSource.SHARE, MediaType.VIDEO))
     }
   }
 

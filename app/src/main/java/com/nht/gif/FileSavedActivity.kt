@@ -11,6 +11,11 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import com.nht.gif.MyConstants.EXTRA_SAVED_FILE_URI
+import com.nht.gif.MyConstants.MIME_TYPE_IMAGE_GIF
+import com.nht.gif.MyConstants.MIME_TYPE_IMAGE_WEBP
+import com.nht.gif.MyConstants.MIME_TYPE_VIDEO_MP4
+import com.nht.gif.analytics.AnalyticsEvent
+import com.nht.gif.analytics.ExportFormat
 import com.nht.gif.toolbox.FileTools
 import com.nht.gif.toolbox.FileTools.deleteFile
 import com.nht.gif.toolbox.FileTools.fileSize
@@ -54,6 +59,7 @@ class FileSavedActivity : BaseActivity() {
             finish()
           },
           onShare = {
+            trackShare(mimeType)
             startActivity(
               Intent.createChooser(
                 Intent().apply {
@@ -79,6 +85,17 @@ class FileSavedActivity : BaseActivity() {
         onPermissionRequired = { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
       )
     }
+  }
+
+  /** Records a share of a file of [mimeType]; types the app does not export are ignored. */
+  private fun trackShare(mimeType: String) {
+    val format = when (mimeType) {
+      MIME_TYPE_IMAGE_GIF -> ExportFormat.GIF
+      MIME_TYPE_IMAGE_WEBP -> ExportFormat.WEBP
+      MIME_TYPE_VIDEO_MP4 -> ExportFormat.MP4
+      else -> return
+    }
+    MyApplication.analytics.track(AnalyticsEvent.FileShared(format))
   }
 
   private fun copyToClipboard(uri: Uri) {
