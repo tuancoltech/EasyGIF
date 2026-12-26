@@ -21,3 +21,6 @@ captures/
 output.json
 AGENTS.md
 CLAUDE.md
+# fastlane
+fastlane/report.xml
+*play-key*.json

@@ -114,6 +114,17 @@ Then build:
 
 > FFmpegKit and Gifsicle are bundled as local `.aar` and `.so` files — no additional setup required.
 
+#### Publishing to Google Play
+
+[fastlane](https://fastlane.tools) uploads the store listing (`fastlane/metadata/android/`) and internal test builds. It needs the Ruby version in `.ruby-version` and a Play service account key at `~/.config/easygif/play-key.json` (or the path in `PLAY_JSON_KEY`). Never commit that key.
+
+```bash
+bundle install
+bundle exec fastlane listing validate_only:true  # check the texts, publish nothing
+bundle exec fastlane listing                     # publish the texts
+bundle exec fastlane internal                    # upload a draft to internal testing
+```
+
 ---
 
 ## Copyright

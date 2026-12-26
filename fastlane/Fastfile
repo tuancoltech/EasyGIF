@@ -1,0 +1,34 @@
+# Publishing to Google Play. Nothing here releases to production.
+skip_docs
+default_platform(:android)
+
+platform :android do
+  desc "Uploads the listing texts only; validate_only:true checks them without publishing"
+  lane :listing do |options|
+    upload_to_play_store(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      validate_only: options[:validate_only].to_s == "true"
+    )
+  end
+
+  desc "Builds the release bundle and uploads it to internal testing as a draft"
+  lane :internal do
+    ensure_git_status_clean
+    UI.message("Building #{git_branch} at #{last_git_commit[:abbreviated_commit_hash]}")
+    gradle(task: "bundle", build_type: "Release")
+    upload_to_play_store(
+      track: "internal",
+      release_status: "draft",
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      skip_upload_apk: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
