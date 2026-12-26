@@ -35,6 +35,7 @@ Help more people find Easy GIF, and measure where they drop off.
 | `image/jpeg` | Motion Photo to GIF |
 
 - A file shared while the app is already running is handled the same way.
+- A shared file that cannot be read shows the "File read failed" message. The app does not crash, and no `import_completed` event is sent.
 
 ### GF-4 Localization
 
