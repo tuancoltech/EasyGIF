@@ -20,7 +20,7 @@ Each story ends with passing unit tests and one commit.
 - [x] `ReviewPolicy`, `ReviewStore`, `ReviewRequester`
 - [x] `review-ktx` dependency
 - [x] Calls from export and the saved screen
-- [ ] Check through a Play internal testing track
+- [x] Check through a Play internal testing track
 
 ## S4 Localization (GF-4)
 - [x] `pt-rBR`, `ja`, `fa`, `es` strings
