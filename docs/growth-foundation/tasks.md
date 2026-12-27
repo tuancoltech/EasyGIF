@@ -37,7 +37,7 @@ Each story ends with passing unit tests and one commit.
 - [x] `MotionPhotoParser`, used by `MediaTools`
 - [x] `ShareRouter` and manifest filters for HEIC
 - [x] Picker and drag and drop accept HEIC
-- [ ] Device check with a real JPEG and HEIC Motion Photo
+- [x] Device check with a real JPEG and HEIC Motion Photo
 
 ## Release
 - [ ] All unit tests pass
