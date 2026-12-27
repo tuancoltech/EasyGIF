@@ -35,6 +35,7 @@ Package `com.nht.gif.share`.
 enum class SharedDestination { VIDEO, GIF, MOTION_PHOTO, UNSUPPORTED }
 
 object ShareRouter {
+  val MOTION_PHOTO_TYPES: List<String>
   fun route(mimeType: String?): SharedDestination
 }
 ```
@@ -43,10 +44,29 @@ object ShareRouter {
 |---|---|
 | starts with `video/` | `VIDEO` |
 | `image/gif` | `GIF` |
-| `image/jpeg` | `MOTION_PHOTO` |
+| `image/jpeg`, `image/heic`, `image/heif` | `MOTION_PHOTO` |
 | anything else, or `null` | `UNSUPPORTED` |
 
 Matching ignores letter case.
+
+## Motion Photo detection
+
+Package `com.nht.gif.motionphoto`.
+
+```kotlin
+object MotionPhotoParser {
+  fun findVideoStart(bytes: ByteArray): Int?
+}
+```
+
+Returns the offset of the first byte of the embedded video, or `null` if there is none. A match is a
+box at an offset above 0 where:
+
+- its type is `ftyp`, and its size is a multiple of 4 from 16 to 256;
+- its major brand is four printable ASCII characters;
+- another box header follows it inside the file, with a printable type.
+
+It never throws, whatever the input.
 
 ## Rating prompt
 
@@ -90,3 +110,4 @@ True when `successCount >= 2`, and either `lastRequestedAtMillis` is `null` or a
 | `ShareRouter` | each row of the table, uppercase input |
 | `ReviewPolicy` | counts 1 and 2; never requested; 29 and 30 days; future timestamp |
 | `AnalyticsEvent` | name and parameters of every event; names are 40 characters or fewer |
+| `MotionPhotoParser` | several brands; HEIC with `mpvd`; still JPEG and HEIC; stray `ftyp` bytes; truncated and empty input |
