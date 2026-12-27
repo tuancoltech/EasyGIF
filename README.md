@@ -125,6 +125,9 @@ bundle exec fastlane listing                     # publish the texts
 bundle exec fastlane internal                    # upload a draft to internal testing
 ```
 
+`listing` picks a release by itself (production first), because fastlane needs one even to upload
+text. To choose it, add `track:internal` or `version_code:202612001`.
+
 ---
 
 ## Copyright

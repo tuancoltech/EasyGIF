@@ -2,10 +2,23 @@
 skip_docs
 default_platform(:android)
 
+# supply looks up a release even for a text-only upload, and fails if the track has none or has
+# several. This names one, so the lookup cannot be ambiguous. The release itself is not changed.
+# options[:track] and options[:version_code] override the choice.
+def listing_release(options)
+  tracks = options[:track] ? [options[:track]] : ["production", "beta", "alpha", "internal"]
+  tracks.each do |track|
+    version_code = options[:version_code] || google_play_track_version_codes(track: track).max
+    return { track: track, version_code: version_code.to_i } if version_code
+  end
+  UI.user_error!("No release found in: #{tracks.join(', ')}. Upload a build first.")
+end
+
 platform :android do
   desc "Uploads the listing texts only; validate_only:true checks them without publishing"
   lane :listing do |options|
     upload_to_play_store(
+      **listing_release(options),
       skip_upload_apk: true,
       skip_upload_aab: true,
       skip_upload_changelogs: true,
