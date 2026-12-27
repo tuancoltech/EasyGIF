@@ -26,6 +26,13 @@ class ShareRouterTest {
   }
 
   @Test
+  fun `a HEIC or HEIF photo goes to Motion Photo import`() {
+    listOf("image/heic", "image/heif", "Image/HEIC").forEach {
+      assertEquals(it, SharedDestination.MOTION_PHOTO, ShareRouter.route(it))
+    }
+  }
+
+  @Test
   fun `matching ignores letter case`() {
     assertEquals(SharedDestination.VIDEO, ShareRouter.route("VIDEO/MP4"))
     assertEquals(SharedDestination.GIF, ShareRouter.route("Image/GIF"))

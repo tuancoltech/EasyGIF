@@ -32,7 +32,7 @@ Help more people find Easy GIF, and measure where they drop off.
 |---|---|
 | `video/*` | Video editor (current behavior) |
 | `image/gif` | A choice between GIF split and GIF to video |
-| `image/jpeg` | Motion Photo to GIF |
+| `image/jpeg`, `image/heic`, `image/heif` | Motion Photo to GIF |
 
 - A file shared while the app is already running is handled the same way.
 - A shared file that cannot be read shows a "Couldn't open the shared file" message. The app does not crash, and no `import_completed` event is sent.
@@ -48,6 +48,15 @@ Help more people find Easy GIF, and measure where they drop off.
 - Title, short description and full description target "video to GIF".
 - Sticker wording is added only when Sticker Studio ships.
 - One listing per supported language.
+
+### GF-6 Motion Photo detection
+
+- JPEG and HEIC Motion Photos are accepted.
+- The embedded video is found whatever its MP4 or QuickTime brand (`mp42`, `isom`, `qt`, and so on).
+- A still photo without a video shows the existing "not a Motion Photo" message.
+- The file picker offers JPEG and HEIC. The system photo picker offers all images.
+- A HEIC file can also be shared or dropped into the app. The app is not offered for opening photos.
+- AVIF is not covered.
 
 ## Out of scope
 

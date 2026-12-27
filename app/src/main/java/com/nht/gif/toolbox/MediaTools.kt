@@ -10,6 +10,7 @@ import com.arthenica.ffmpegkit.FFprobeKit
 import com.arthenica.ffmpegkit.MediaInformation
 import com.nht.gif.MyApplication
 import com.nht.gif.MyConstants
+import com.nht.gif.motionphoto.MotionPhotoParser
 import com.nht.gif.toolbox.Toolbox.logRed
 import com.nht.gif.toolbox.Toolbox.swapIf
 import com.nht.gif.toolbox.Toolbox.toEmptyStringIf
@@ -17,7 +18,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
-import java.nio.charset.Charset
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -202,11 +202,17 @@ object MediaTools {
     }
   }
 
+  /**
+   * Writes the video embedded in the Motion Photo at [mvimg] to [video].
+   *
+   * Reads the whole photo into memory.
+   *
+   * @return false if the photo has no video or a file cannot be read or written.
+   */
   fun extractVideoFromMvimg(mvimg: String, video: String): Boolean {
     try {
       val byteArray = File(mvimg).readBytes()
-      val index = byteArray.toString(Charset.forName("ISO-8859-1")).indexOf("ftypmp42") - 4
-      if (index == -5) return false
+      val index = MotionPhotoParser.findVideoStart(byteArray) ?: return false
       FileOutputStream(video).use {
         it.write(byteArray, index, byteArray.size - index)
       }

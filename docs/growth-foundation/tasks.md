@@ -32,6 +32,13 @@ Each story ends with passing unit tests and one commit.
 - [x] Translated listings
 - [ ] Publish in Play Console (by you)
 
+## S6 Motion Photo detection (GF-6)
+- [x] Failing tests for `MotionPhotoParser` and the HEIC routes
+- [x] `MotionPhotoParser`, used by `MediaTools`
+- [x] `ShareRouter` and manifest filters for HEIC
+- [x] Picker and drag and drop accept HEIC
+- [ ] Device check with a real JPEG and HEIC Motion Photo
+
 ## Release
 - [ ] All unit tests pass
 - [ ] Release build check on a device

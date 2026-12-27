@@ -12,6 +12,7 @@ Activities only call them.
 | `ReviewPolicy` | `review` | Decides whether a rating prompt is due |
 | `ReviewStore` | `review` | Holds the success count and last request time (MMKV through `MySettings`) |
 | `ReviewRequester` | `review` | Interface over the Google Play In-App Review API |
+| `MotionPhotoParser` | `motionphoto` | Finds where the video starts inside a Motion Photo |
 
 ## Analytics call sites
 
@@ -46,8 +47,21 @@ In `onCreate` it does so only when there is no saved state, so a recreated scree
 | `MotionPhoto` | Open `ImportMvimgActivity` |
 | `Unsupported` | Show the existing import failure message |
 
-The manifest adds `image/gif` to the `SEND` and `VIEW` filters, and `image/jpeg` to `SEND` only, so
-the app is not offered for opening every photo.
+The manifest adds `image/gif` to the `SEND` and `VIEW` filters, and `image/jpeg`, `image/heic` and
+`image/heif` to `SEND` only, so the app is not offered for opening every photo.
+
+## Motion Photo detection
+
+`MediaTools.extractVideoFromMvimg` reads the file, asks `MotionPhotoParser` where the video starts,
+and writes everything from there to the end of the file.
+
+The parser does not rely on the brand or on XMP metadata. It takes the first `ftyp` box that does
+not start the file and is followed by another box. A HEIC file starts with its own `ftyp` box, which
+is skipped, and the video inside its `mpvd` box is found the same way. Data that older or
+non-conforming cameras append after the video is kept, as before.
+
+`MainActivity`'s Motion Photo card passes the accepted types to the file picker and to drag and drop,
+so `Toolbox.enableDropFile` takes more than one type for it.
 
 ## Localization
 
@@ -59,5 +73,5 @@ Resource files only. No code changes beyond declaring the supported languages.
 
 ## Testing
 
-Unit tests come first for `ShareRouter`, `ReviewPolicy` and the event names and parameters.
-The activity wiring is checked on a device.
+Unit tests come first for `ShareRouter`, `ReviewPolicy`, `MotionPhotoParser` and the event names and
+parameters. The activity wiring is checked on a device.

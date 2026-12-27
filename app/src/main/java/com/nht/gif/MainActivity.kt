@@ -72,7 +72,7 @@ class MainActivity : BaseActivity() {
   private val arlImportGifToVideo13 = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
     it?.data?.data?.let { uri -> importFileTryCatch { GifToVideoActivity.start(this, uri.importFile(ImportSource.PICKER, MediaType.GIF)) } }
   }
-  private val arlImportMvimgToGifDocument = registerForActivityResult(ActivityResultContracts.GetContent()) {
+  private val arlImportMvimgToGifDocument = registerForActivityResult(GetMotionPhotoContent()) {
     it?.let { _ -> importFileTryCatch { ImportMvimgActivity.start(this, it.importFile(ImportSource.PICKER, MediaType.PHOTO)) } }
   }
   private val arlImportMvimgToGif13 = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -109,7 +109,7 @@ class MainActivity : BaseActivity() {
     }
     binding.mcvMvimgToVideo.apply {
       onClick { importForMvimgToGif() }
-      enableDropFile(this@MainActivity, "image/jpeg") {
+      enableDropFile(this@MainActivity, *ShareRouter.MOTION_PHOTO_TYPES.toTypedArray()) {
         ImportMvimgActivity.start(
           this@MainActivity, it.importFile(ImportSource.DROP, MediaType.PHOTO)
         )
@@ -204,9 +204,10 @@ class MainActivity : BaseActivity() {
 
   private fun importForMvimgToGif(intFileOpenWay: Int = MySettings.fileOpenWay) {
     when (intFileOpenWay) {
-      INT_FILE_OPEN_WAY_DOCUMENT -> arlImportMvimgToGifDocument.launch("image/jpeg")
+      INT_FILE_OPEN_WAY_DOCUMENT -> arlImportMvimgToGifDocument.launch("image/*")
+      // The system photo picker takes a single type, so it cannot be limited to JPEG and HEIC.
       INT_FILE_OPEN_WAY_13 -> arlImportMvimgToGif13.launch(Intent(MediaStore.ACTION_PICK_IMAGES).apply {
-        type = "image/jpeg"
+        type = "image/*"
       })
 
       else -> importForMvimgToGif(
@@ -225,6 +226,13 @@ class MainActivity : BaseActivity() {
       R.id.menu_item_about -> AboutActivity.start(this)
     }
     return true
+  }
+
+  /** [ActivityResultContracts.GetContent] limited to the types that can be Motion Photos. */
+  private class GetMotionPhotoContent : ActivityResultContracts.GetContent() {
+    override fun createIntent(context: Context, input: String): Intent =
+      super.createIntent(context, input)
+        .putExtra(Intent.EXTRA_MIME_TYPES, ShareRouter.MOTION_PHOTO_TYPES.toTypedArray())
   }
 
   companion object {

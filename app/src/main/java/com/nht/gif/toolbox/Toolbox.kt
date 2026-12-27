@@ -76,13 +76,20 @@ object Toolbox {
     }
   }
 
+  /**
+   * Accepts a single file dragged onto this view from another app.
+   *
+   * [onReceiveContentListener] gets the dropped file's URI when its type matches one of [mimeTypes];
+   * anything else is left to the system. A trailing `*` in a type matches any subtype.
+   *
+   * @param activity the activity that owns this view and is granted access to the file.
+   */
   inline fun View.enableDropFile(
-    activity: Activity, mimeType: String, crossinline onReceiveContentListener: (Uri) -> Unit
+    activity: Activity, vararg mimeTypes: String, crossinline onReceiveContentListener: (Uri) -> Unit
   ) {
-    configureView(activity, this, arrayOf(mimeType), Options.Builder().build(), OnReceiveContentListener { _, payload ->
-      if (payload.source == ContentInfoCompat.SOURCE_DRAG_AND_DROP && payload.clip.itemCount == 1 && payload.clip.description.getMimeType(
-          0
-        ).contains(mimeType.replace("*", ""))
+    configureView(activity, this, arrayOf(*mimeTypes), Options.Builder().build(), OnReceiveContentListener { _, payload ->
+      if (payload.source == ContentInfoCompat.SOURCE_DRAG_AND_DROP && payload.clip.itemCount == 1 &&
+        mimeTypes.any { payload.clip.description.getMimeType(0).contains(it.replace("*", "")) }
       ) {
         onReceiveContentListener(payload.clip.getItemAt(0).uri)
         return@OnReceiveContentListener null
