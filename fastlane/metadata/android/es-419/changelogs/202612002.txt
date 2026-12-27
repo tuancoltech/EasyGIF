@@ -1,0 +1,4 @@
+🌍 Ahora en japonés, persa, portugués de Brasil y español
+📤 Comparte GIF y fotos en movimiento con Easy GIF directamente desde otras apps
+📸 Ya se admiten fotos en movimiento HEIC
+🔧 Se corrigió un error en Dividir GIF con el teléfono en persa

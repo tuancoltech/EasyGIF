@@ -1,0 +1,4 @@
+🌍 Now in Japanese, Persian, Portuguese (Brazil) and Spanish
+📤 Share GIFs and Motion Photos straight into Easy GIF from other apps
+📸 HEIC Motion Photos are now supported
+🔧 Fixed GIF Split when the phone is set to Persian
